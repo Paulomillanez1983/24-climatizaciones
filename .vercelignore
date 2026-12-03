@@ -1,0 +1,10 @@
+# Lo que no hace falta subir al sitio
+node_modules
+.git
+contenido
+scripts
+*.zip
+*.mp4
+*.docx
+*.md
+!README.md

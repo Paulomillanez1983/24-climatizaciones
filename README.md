@@ -53,6 +53,27 @@ El cliente **no elige al técnico**: entra el pedido, se presupuesta de forma ce
 | `GET /api/technicians` | admin | Listado de la red. |
 | `PATCH /api/technicians` | admin | Estado, rating y notas internas. |
 | `GET /api/pricing-index` | pública | Último índice del IPC Nacional (INDEC) para actualizar los precios por inflación. Cacheado 6 h. |
+| `GET /api/notify-test` | admin | Estado de la configuración de avisos (canal activo y número destino). |
+| `POST /api/notify-test` | admin | Manda un aviso de ejemplo al WhatsApp del negocio para comprobar que llega. |
+
+## Avisos por WhatsApp
+
+Cuando entra un pedido (`POST /api/leads`) y cuando el cliente acepta el presupuesto (`PATCH` a `aceptado`), el sistema manda un WhatsApp al número del negocio. Está en **`lib/notify.js`** y no puede tumbar un pedido: si el envío falla, el pedido queda guardado igual y el error se registra en el campo `notify` del pedido.
+
+Se usa el primer canal configurado, en este orden:
+
+| Canal | Variables | Cuándo conviene |
+|---|---|---|
+| WhatsApp Cloud API | `WHATSAPP_TOKEN`, `WHATSAPP_PHONE_ID` (+ `WHATSAPP_TEMPLATE_NAME`, `WHATSAPP_TEMPLATE_LANG` si escribís fuera de la ventana de 24 h) | Solución oficial de Meta, con número propio verificado |
+| CallMeBot | `CALLMEBOT_API_KEY` | Puesta en marcha en 5 minutos; API gratuita para uso personal y el bot a veces está saturado |
+| Webhook | `LEAD_NOTIFY_WEBHOOK` | Si ya usás Make, n8n o Zapier y querés enrutar el aviso |
+
+- `NOTIFY_WHATSAPP` — número que recibe los avisos (por defecto `+5493513266650`).
+- `PUBLIC_SITE_URL` — base para el link al panel dentro del mensaje (por defecto `https://24-climatizaciones.vercel.app`).
+
+El estado y el botón **Probar aviso** están en `/pedidos/`, arriba de las pestañas.
+
+> Límite honesto: esto cubre los pedidos que entran por la web. Un cliente que escribe directo al WhatsApp del negocio no genera pedido en el sistema, así que no dispara aviso: ese mensaje ya está en el teléfono. Para automatizar también esa vía hace falta la API de WhatsApp Business con webhook de mensajes entrantes.
 
 ## Motor de precios
 
@@ -68,6 +89,12 @@ Dos propiedades que importan:
 La lógica completa, las variables, las fuentes, los resguardos de la inflación y cómo calibrarlo están en **[METODOLOGIA-PRECIOS.md](METODOLOGIA-PRECIOS.md)**.
 
 Los precios se editan en un solo lugar: el objeto `CONFIG` de `lib/pricing.js` (cada ítem declara `value` y `spread`). Ningún importe está escrito a mano en el HTML — un precio fijo en el texto SEO queda viejo al mes siguiente —, y `check:prices` lo verifica.
+
+## Publicar sin GitHub
+
+No hace falta repositorio ni pasar por GitHub: `npx vercel deploy --prod` sube
+esta carpeta directo a Vercel. El paso a paso esta en **DEPLOY.md**, y en Windows
+hay un atajo en `scripts/deploy.ps1`.
 
 ## Uso local
 
@@ -88,7 +115,7 @@ npm run verify
 - `npm run check:prices` — coherencia de la configuración de precios y que ningún importe quede escrito a mano en el HTML. Informa los valores vigentes ya ajustados por inflación.
 - `npm test` — pruebas funcionales de las APIs y del motor con almacenamiento en memoria (sin red ni credenciales): alta, deduplicación de teléfonos, seguimiento con clave, ajuste del presupuesto, derivación, combinación de márgenes, topes de inflación y el endpoint del IPC con fuente simulada.
 
-Son 95 verificaciones.
+Son 105 verificaciones.
 
 ## Variables de entorno
 

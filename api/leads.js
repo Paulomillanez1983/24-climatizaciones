@@ -17,6 +17,7 @@
  */
 
 const pricing = require('../lib/pricing');
+const notify = require('../lib/notify');
 const {
   sendJson,
   readJsonBody,
@@ -208,6 +209,7 @@ module.exports = async function leads(request, response) {
         configured: true,
         total: items.length,
         statuses: STATUS_LABELS,
+        notifications: notify.describe(),
         items: filtered.slice().reverse()
       });
       return;
@@ -238,6 +240,14 @@ module.exports = async function leads(request, response) {
       const lead = sanitizeLead(input, null);
       lead.keyHash = hashPublicKey(key);
       await writeCollection(PATH, items.concat(lead));
+
+      // El aviso sale despues de guardar: si el envio falla, el pedido ya
+      // esta a salvo y el cliente igual recibe su clave de seguimiento.
+      const notice = await notify.notifyLead(lead, 'nuevo');
+      if (notice.reason !== 'not_configured') {
+        lead.notify = notice;
+        await writeCollection(PATH, items.concat(lead)).catch(() => {});
+      }
 
       sendJson(response, 201, {
         ok: true,
@@ -311,6 +321,12 @@ module.exports = async function leads(request, response) {
             if (lines.length) updated.quote = Object.assign({}, updated.quote, { lines });
           }
         }
+      }
+
+      // Aviso al negocio cuando el cliente acepta: a partir de aca hay que
+      // derivar el trabajo, y enterarse tarde cuesta el laburo.
+      if (updated.status === 'aceptado' && current.status !== 'aceptado') {
+        updated.notify = await notify.notifyLead(updated, 'aceptado');
       }
 
       const next = items.map((item) => (item.id === id ? updated : item));

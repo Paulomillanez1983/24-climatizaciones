@@ -185,6 +185,16 @@
         <div class="stat"><small>Tecnicos activos</small><b id="statTech">0</b><span>En la red.</span></div>
       </div>
 
+      <div class="card" id="notifStrip" style="margin-bottom:16px">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+          <div>
+            <b id="notifTitle">Avisos por WhatsApp</b>
+            <div class="meta" id="notifText" style="margin-top:4px">Verificando la configuración…</div>
+          </div>
+          <button class="btn mini" type="button" id="notifTest">Probar aviso</button>
+        </div>
+      </div>
+
       <div class="tabs" role="tablist">
         <button class="tab active" type="button" data-tab="leads">Pedidos</button>
         <button class="tab" type="button" data-tab="techs">Tecnicos</button>
@@ -384,9 +394,46 @@
             renderStats();
             renderLeadFilters();
             renderLeads();
+            renderNotifications(data.notifications);
           })
           .catch(function () { showToast('No se pudieron cargar los pedidos'); });
       }
+
+      // Estado del aviso por WhatsApp: se ve de un vistazo si un pedido nuevo
+      // va a sonar en el telefono o si se esta perdiendo en la bandeja.
+      function renderNotifications(info) {
+        if (!info) return;
+        var title = $('#notifTitle');
+        var text = $('#notifText');
+        if (info.configured) {
+          title.textContent = 'Avisos activos a ' + info.to;
+          text.textContent = 'Canal: ' + info.channel + '. Cada pedido nuevo y cada presupuesto aceptado llega por WhatsApp.';
+          title.style.color = 'var(--ok, #157347)';
+        } else {
+          title.textContent = 'Avisos sin configurar';
+          text.textContent = 'Ahora mismo ningún pedido se avisa al ' + info.to + '. Cargá CALLMEBOT_API_KEY en Vercel y volvé a probar.';
+          title.style.color = 'var(--warn, #b45309)';
+        }
+      }
+
+      $('#notifTest').addEventListener('click', function () {
+        var btn = this;
+        btn.disabled = true;
+        btn.textContent = 'Enviando…';
+        fetch('/api/notify-test', { method: 'POST', headers: { Accept: 'application/json' } })
+          .then(function (res) { return res.json(); })
+          .then(function (data) {
+            if (data && data.ok) showToast('Aviso enviado a ' + ((data.notifications && data.notifications.to) || 'tu WhatsApp'));
+            else if (data && data.error === 'not_configured') showToast('Falta configurar el canal de avisos');
+            else showToast('No se pudo enviar: revisá la configuración');
+            renderNotifications(data && data.notifications);
+          })
+          .catch(function () { showToast('No se pudo enviar el aviso'); })
+          .then(function () {
+            btn.disabled = false;
+            btn.textContent = 'Probar aviso';
+          });
+      });
 
       function loadTechs() {
         fetch('/api/technicians', { headers: { Accept: 'application/json' } })

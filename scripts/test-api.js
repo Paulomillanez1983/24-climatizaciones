@@ -280,6 +280,42 @@ function expect(label, condition, detail) {
   res = await call(pricingIndex, 'POST', HOST + '/api/pricing-index', null, {});
   expect('POST -> 405', res.statusCode === 405, res.payload);
 
+  console.log('\n[AVISOS POR WHATSAPP]');
+  const notify = require('../lib/notify');
+
+  expect('el aviso va al numero del negocio', notify.NOTIFY_PHONE === '+5493513266650', notify.NOTIFY_PHONE);
+  expect('sin credenciales avisa que falta configurar, no rompe', notify.describe().configured === false, notify.describe());
+
+  const mensaje = notify.buildMessage({
+    id: 'PED-TEST-01',
+    name: 'Ana',
+    phone: '+5493515551234',
+    address: 'Av. Colón 100',
+    quote: { moduleLabel: 'Aire acondicionado · Instalación', estimate: 500000, high: 520000 }
+  }, 'nuevo');
+  expect('el mensaje trae lo justo para decidir',
+    /PED-TEST-01/.test(mensaje) && /Ana/.test(mensaje) && /Av\. Colón 100/.test(mensaje) && /500\.000/.test(mensaje),
+    mensaje);
+
+  process.env.CALLMEBOT_API_KEY = 'clave-de-prueba';
+  let avisoUrl = '';
+  global.fetch = async (url) => { avisoUrl = String(url); return { ok: true, status: 200 }; };
+  const enviado = await notify.notifyLead({ id: 'PED-TEST-02', name: 'Beto', address: 'Colón 200' }, 'nuevo');
+  expect('manda el aviso al numero configurado', enviado.ok === true && avisoUrl.includes('5493513266650'), { enviado, avisoUrl });
+  expect('no devuelve la clave en la respuesta', !JSON.stringify(enviado).includes('clave-de-prueba'), enviado);
+
+  global.fetch = async () => ({ ok: false, status: 500, text: async () => 'boom' });
+  const fallido = await notify.notifyLead({ id: 'PED-TEST-03' }, 'nuevo');
+  expect('si el proveedor falla lo informa sin lanzar', fallido.ok === false && fallido.reason === 'send_failed', fallido);
+  delete process.env.CALLMEBOT_API_KEY;
+  global.fetch = realFetchForPrices;
+
+  const notifyTest = require('../api/notify-test.js');
+  res = await call(notifyTest, 'GET', HOST + '/api/notify-test', null, { auth: true });
+  expect('prueba de avisos: estado visible para el panel', res.statusCode === 200 && res.payload.ok === true && res.payload.notifications.to === '+5493513266650', res.payload);
+  res = await call(notifyTest, 'GET', HOST + '/api/notify-test', null, { auth: false });
+  expect('prueba de avisos: sin sesion -> 401', res.statusCode === 401, res.payload);
+
   console.log('\n[ALMACENAMIENTO]');
   expect('se escribieron las dos colecciones', Object.keys(store).sort().join(',') === 'admin/leads.json,admin/technicians.json', Object.keys(store));
   expect('ningun archivo guarda la clave en claro', !JSON.stringify(store).includes(leadKey), 'la clave aparece en texto plano');

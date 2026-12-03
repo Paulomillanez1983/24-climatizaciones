@@ -1,7 +1,7 @@
 const REVIEW_URL = 'https://g.page/r/CQbJALb3zyusEBM/review';
 const DEFAULT_QUERY = '24 Climatizaciones Cordoba Argentina';
 const BUSINESS_WEBSITE = '24-climatizaciones.vercel.app';
-const BUSINESS_PHONE = '0351 811-1652';
+const BUSINESS_PHONE = '0351 746-2322';
 
 function sendJson(response, statusCode, body, maxAge = 900) {
   response.statusCode = statusCode;
