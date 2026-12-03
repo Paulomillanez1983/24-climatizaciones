@@ -3087,7 +3087,21 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
     }
 
     if('serviceWorker' in navigator){
-      window.addEventListener('load', () => navigator.serviceWorker.register('service-worker.js').catch(()=>{}));
+      // Cuando se publica una version nueva, el service worker se actualiza solo.
+      // Si habia una version anterior controlando la pagina, se recarga una vez
+      // para que el visitante no siga viendo contenido viejo.
+      const teniaControl = !!navigator.serviceWorker.controller;
+      let recargando = false;
+      navigator.serviceWorker.addEventListener('controllerchange', () => {
+        if(!teniaControl || recargando) return;
+        recargando = true;
+        location.reload();
+      });
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('service-worker.js')
+          .then(registro => registro.update())
+          .catch(() => {});
+      });
     }
 
     const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
