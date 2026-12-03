@@ -751,6 +751,29 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
     .btn,.service-card,.trust-card,.review-card{transition:none}
   }
   </style>
+  <style id="identidad-2026-fix">
+  /* La columna izquierda arrancaba mucho mas abajo que el formulario. */
+  .hero .grid{align-items:start}
+  .hero .intro{position:static;top:auto;align-self:start}
+
+  /* En la banda oscura, las tarjetas blancas se comian su propio texto. */
+  .band .faq details{background:#fff;border-color:transparent}
+  .band .faq summary{color:#0B1526}
+  .band .faq p{color:#5B6B82}
+  .band .btn{color:#fff}
+  .band .btn-soft{color:#0B1526;background:#fff}
+  .band .band-grid{padding-bottom:10px}
+  .band .zone-list{margin-bottom:0;padding-bottom:4px}
+
+  /* El contenido plegado no debe ocupar lugar ni desbordar la tarjeta. */
+  .faq details:not([open]) > *:not(summary){display:none}
+
+  /* Aire abajo en las tarjetas de zona */
+  @media (max-width:760px){
+    .band .zone-list{padding-bottom:12px}
+    .band .band-grid{padding-bottom:14px}
+  }
+  </style>
 </head>
 <body>
   <header class="topbar">
