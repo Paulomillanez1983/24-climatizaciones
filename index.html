@@ -34,6 +34,7 @@
     window.va = window.va || function(){ (window.vaq = window.vaq || []).push(arguments); };
   </script>
   <script defer src="/_vercel/insights/script.js"></script>
+  <script defer src="/assets/rum.js"></script>
   <!-- Navegacion instantanea: el navegador adelanta la descarga de la
        calculadora y de la pagina de tecnicos cuando el usuario esta por
        entrar. Al hacer clic, la pagina ya esta lista. -->
@@ -979,7 +980,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
                 <p>Completás lo clave una vez y seguimos por WhatsApp.</p>
               </div>
               <div class="proof-visual proof-time" aria-hidden="true">
-                <img class="proof-media" src="assets/flow/presupuesto-5-min.webp" width="720" height="460" loading="lazy" decoding="async" alt="">
+                <picture><source type="image/avif" srcset="assets/flow/presupuesto-5-min.avif"><img class="proof-media" src="assets/flow/presupuesto-5-min.webp" width="720" height="460" loading="lazy" decoding="async" alt=""></picture>
                 <svg viewBox="0 0 360 230">
                   <defs>
                     <linearGradient id="proofBlue" x1="0" x2="1"><stop stop-color="#1cc8ff"/><stop offset="1" stop-color="#1677ff"/></linearGradient>
@@ -1012,7 +1013,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
                 <p>El técnico recibe el pin y puede calcular el traslado.</p>
               </div>
               <div class="proof-visual" aria-hidden="true">
-                <img class="proof-media" src="assets/flow/ruta-tecnico.webp" width="720" height="460" loading="lazy" decoding="async" alt="">
+                <picture><source type="image/avif" srcset="assets/flow/ruta-tecnico.avif"><img class="proof-media" src="assets/flow/ruta-tecnico.webp" width="720" height="460" loading="lazy" decoding="async" alt=""></picture>
                 <svg viewBox="0 0 360 230">
                   <defs>
                     <linearGradient id="mapRoad" x1="0" x2="1"><stop stop-color="#e9f7ff"/><stop offset="1" stop-color="#fff2e3"/></linearGradient>
@@ -1039,7 +1040,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
                 <p>Te sugerimos qué mostrar para evaluar mejor el trabajo.</p>
               </div>
               <div class="proof-visual" aria-hidden="true">
-                <img class="proof-media" src="assets/flow/fotos-servicio.webp" width="720" height="460" loading="lazy" decoding="async" alt="">
+                <picture><source type="image/avif" srcset="assets/flow/fotos-servicio.avif"><img class="proof-media" src="assets/flow/fotos-servicio.webp" width="720" height="460" loading="lazy" decoding="async" alt=""></picture>
                 <svg viewBox="0 0 360 230">
                   <defs>
                     <filter id="photoShadow" x="-20%" y="-20%" width="145%" height="150%"><feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#000" flood-opacity=".26"/></filter>
@@ -1068,7 +1069,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
                 <p>La solicitud llega ordenada para responderte con claridad.</p>
               </div>
               <div class="proof-visual" aria-hidden="true">
-                <img class="proof-media" src="assets/flow/whatsapp-solicitud.webp" width="720" height="460" loading="lazy" decoding="async" alt="">
+                <picture><source type="image/avif" srcset="assets/flow/whatsapp-solicitud.avif"><img class="proof-media" src="assets/flow/whatsapp-solicitud.webp" width="720" height="460" loading="lazy" decoding="async" alt=""></picture>
                 <svg viewBox="0 0 360 230">
                   <defs>
                     <filter id="waShadow" x="-20%" y="-20%" width="145%" height="150%"><feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#000" flood-opacity=".28"/></filter>
@@ -1169,7 +1170,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
       <div class="trust-proof-grid">
         <article class="trust-feature">
           <button class="proof-photo" type="button" data-managed-feature data-photo-src="assets/proof/puesta-marcha-inverter.webp" data-photo-title="Puesta en marcha y diagn&oacute;stico de equipo inverter" aria-label="Ver puesta en marcha y diagn&oacute;stico de equipo inverter">
-            <img src="assets/proof/puesta-marcha-inverter.webp" srcset="assets/proof/puesta-marcha-inverter-thumb.webp 420w, assets/proof/puesta-marcha-inverter.webp 860w" sizes="(max-width:650px) 100vw, 430px" alt="Equipo inverter usado para puesta en marcha y diagn&oacute;stico" width="860" height="1143" loading="lazy" decoding="async">
+            <picture><source type="image/avif" srcset="assets/proof/puesta-marcha-inverter-thumb.avif 420w, assets/proof/puesta-marcha-inverter.avif 860w" sizes="(max-width:650px) 100vw, 430px"><img src="assets/proof/puesta-marcha-inverter.webp" srcset="assets/proof/puesta-marcha-inverter-thumb.webp 420w, assets/proof/puesta-marcha-inverter.webp 860w" sizes="(max-width:650px) 100vw, 430px" alt="Equipo inverter usado para puesta en marcha y diagn&oacute;stico" width="860" height="1143" loading="lazy" decoding="async"></picture>
             <span class="proof-photo-label">
               <b>Puesta en marcha</b>
               <small>Diagn&oacute;stico con equipo inverter y componentes reales.</small>
@@ -1193,19 +1194,19 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
             </div>
             <div class="proof-gallery" data-managed-gallery aria-label="Galer&iacute;a de capacitaci&oacute;n y trabajos reales">
               <button class="proof-photo proof-card proof-certificate" type="button" data-photo-src="assets/proof/certificado-vrf-gree.webp" data-photo-title="Capacitaci&oacute;n documentada en sistemas VRF Gree">
-                <img src="assets/proof/certificado-vrf-gree-thumb.webp" alt="Certificado de asistencia a curso de sistemas VRF marca Gree" width="420" height="300" loading="lazy" decoding="async">
+                <picture><source type="image/avif" srcset="assets/proof/certificado-vrf-gree-thumb.avif"><img src="assets/proof/certificado-vrf-gree-thumb.webp" alt="Certificado de asistencia a curso de sistemas VRF marca Gree" width="420" height="300" loading="lazy" decoding="async"></picture>
                 <span class="proof-photo-label"><b>VRF Gree</b><small>Capacitaci&oacute;n</small></span>
               </button>
               <button class="proof-photo proof-card" type="button" data-photo-src="assets/proof/herramientas-diagnostico.webp" data-photo-title="Herramientas de diagn&oacute;stico y refrigeraci&oacute;n">
-                <img src="assets/proof/herramientas-diagnostico-thumb.webp" alt="Herramientas de diagn&oacute;stico para refrigeraci&oacute;n y climatizaci&oacute;n" width="420" height="300" loading="lazy" decoding="async">
+                <picture><source type="image/avif" srcset="assets/proof/herramientas-diagnostico-thumb.avif"><img src="assets/proof/herramientas-diagnostico-thumb.webp" alt="Herramientas de diagn&oacute;stico para refrigeraci&oacute;n y climatizaci&oacute;n" width="420" height="300" loading="lazy" decoding="async"></picture>
                 <span class="proof-photo-label"><b>Diagn&oacute;stico</b><small>Instrumental</small></span>
               </button>
               <button class="proof-photo proof-card" type="button" data-photo-src="assets/proof/banco-entrenamiento-refrigeracion.webp" data-photo-title="Banco de entrenamiento de refrigeraci&oacute;n">
-                <img src="assets/proof/banco-entrenamiento-refrigeracion-thumb.webp" alt="Banco de entrenamiento de refrigeraci&oacute;n" width="420" height="300" loading="lazy" decoding="async">
+                <picture><source type="image/avif" srcset="assets/proof/banco-entrenamiento-refrigeracion-thumb.avif"><img src="assets/proof/banco-entrenamiento-refrigeracion-thumb.webp" alt="Banco de entrenamiento de refrigeraci&oacute;n" width="420" height="300" loading="lazy" decoding="async"></picture>
                 <span class="proof-photo-label"><b>Capacitaci&oacute;n</b><small>Refrigeraci&oacute;n</small></span>
               </button>
               <button class="proof-photo proof-card" type="button" data-photo-src="assets/proof/reparacion-caldera.webp" data-photo-title="Trabajo real en caldera y calefacci&oacute;n">
-                <img src="assets/proof/reparacion-caldera-thumb.webp" alt="Trabajo real de reparaci&oacute;n en caldera" width="420" height="300" loading="lazy" decoding="async">
+                <picture><source type="image/avif" srcset="assets/proof/reparacion-caldera-thumb.avif"><img src="assets/proof/reparacion-caldera-thumb.webp" alt="Trabajo real de reparaci&oacute;n en caldera" width="420" height="300" loading="lazy" decoding="async"></picture>
                 <span class="proof-photo-label"><b>Calderas</b><small>Reparaci&oacute;n</small></span>
               </button>
             </div>
@@ -1462,8 +1463,20 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
       })(window, document, 'clarity', 'script', id);
     }
 
-    loadGA4(ANALYTICS.ga4Id);
-    loadClarity(ANALYTICS.clarityId);
+    // GA4 y Clarity pesan ~257 KB en total: se cargan despues del load
+    // para que no compitan con la primera pintura.
+    function cargarAnalitica(){
+      loadGA4(ANALYTICS.ga4Id);
+      loadClarity(ANALYTICS.clarityId);
+    }
+    if(document.readyState === 'complete'){
+      setTimeout(cargarAnalitica, 1200);
+    } else {
+      window.addEventListener('load', function(){
+        if('requestIdleCallback' in window) requestIdleCallback(cargarAnalitica, {timeout: 2500});
+        else setTimeout(cargarAnalitica, 1200);
+      }, {once: true});
+    }
 
 
     const MAPLIBRE_VERSION = '5.24.0';
