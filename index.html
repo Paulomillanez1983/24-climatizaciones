@@ -29,8 +29,36 @@
   "description": "Instalación, reparación y mantenimiento de aires acondicionados, calderas y sistemas de calefacción en Córdoba, Argentina.",
   "areaServed": { "@type": "AdministrativeArea", "name": "Provincia de Córdoba, Argentina" },
   "address": { "@type": "PostalAddress", "addressLocality": "Córdoba", "addressRegion": "Córdoba", "addressCountry": "AR" },
-  "openingHours": "Mo-Sa 08:00-20:00",
   "priceRange": "$$",
+  "geo": { "@type": "GeoCoordinates", "latitude": -31.4201, "longitude": -64.1888 },
+  "hasMap": "https://www.google.com/maps?q=-31.4201,-64.1888",
+  "openingHoursSpecification": [
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+      "opens": "08:00",
+      "closes": "20:00"
+    }
+  ],
+  "areaServed": [
+    { "@type": "City", "name": "Córdoba" },
+    { "@type": "City", "name": "Villa Allende" },
+    { "@type": "City", "name": "Mendiolaza" },
+    { "@type": "City", "name": "Saldán" },
+    { "@type": "City", "name": "La Calera" },
+    { "@type": "City", "name": "Unquillo" },
+    { "@type": "City", "name": "Río Ceballos" },
+    { "@type": "City", "name": "Jesús María" },
+    { "@type": "City", "name": "Villa Carlos Paz" },
+    { "@type": "City", "name": "Alta Gracia" }
+  ],
+  "knowsAbout": [
+    "Instalación de aire acondicionado",
+    "Reparación de aire acondicionado",
+    "Calderas",
+    "Calefacción",
+    "Mantenimiento preventivo"
+  ],
   "sameAs": ["https://www.facebook.com/24climatizaciones", "https://www.instagram.com/24climatizaciones"]
 }
 </script>
@@ -328,6 +356,17 @@ footer .tel{font-family:var(--display);font-weight:800;font-size:1.25rem;color:#
 /* movimiento: solo transiciones cortas, sin revelados atados al scroll
    (dejaban el contenido invisible para impresion, buscadores y capturas) */
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms !important;transition-duration:.01ms !important}}
+
+.ubi-boton{
+  width:100%;margin-top:10px;min-height:46px;border-radius:12px;cursor:pointer;
+  border:1px dashed rgba(255,255,255,.34);background:rgba(255,255,255,.05);color:#DCE9F8;
+  font-family:var(--display);font-weight:700;font-size:.9rem;
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+}
+.ubi-boton:hover{background:rgba(255,255,255,.11);border-color:rgba(255,255,255,.55)}
+.ubi-boton[data-listo="1"]{border-style:solid;border-color:rgba(37,211,102,.7);color:#9CF3BE;background:rgba(37,211,102,.12)}
+.ubi-estado{margin-top:8px;font-size:.78rem;color:#9FC0EA;line-height:1.4}
+.ubi-estado[data-error="1"]{color:#FFC9A6}
 </style>
 </head>
 <body>
@@ -390,9 +429,14 @@ footer .tel{font-family:var(--display);font-weight:800;font-size:1.25rem;color:#
           <button class="opcion" type="button" data-servicio="mantenimiento" aria-pressed="false">Mantenimiento</button>
         </div>
         <div class="campo">
-          <label for="zona">Tu zona o localidad</label>
-          <input id="zona" name="zona" type="text" autocomplete="address-level2" placeholder="Ej.: Nueva Córdoba, Villa Allende…" />
+          <label for="zona">Dirección, barrio o zona</label>
+          <input id="zona" name="zona" type="text" autocomplete="street-address" placeholder="Ej.: Av. Colón 1200, Nueva Córdoba" />
         </div>
+        <button class="ubi-boton" id="miUbicacion" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="17" height="17" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>
+          Usar mi ubicación
+        </button>
+        <p class="ubi-estado" id="ubiEstado" role="status" aria-live="polite">Si la marcás, el técnico llega directo.</p>
         <a class="btn btn-wa btn-block" id="enviarPedido" href="https://wa.me/5493517462322?text=Hola%2C%20necesito%20un%20presupuesto" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2Zm5.6 14.2c-.2.6-1.3 1.2-1.8 1.2-.5 0-1 .2-3.4-.8-2.9-1.3-4.7-4.2-4.8-4.4-.2-.3-1.2-1.6-1.2-3s.7-2.1 1-2.4c.2-.3.5-.4.7-.4h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .5l-.4.5-.3.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 2 1.1.9 1.9 1.2 2.2 1.3.2.1.4.1.6-.1l.8-1c.2-.2.3-.2.6-.1l1.8.9c.3.1.5.2.5.3.1.1.1.6-.1 1.2Z"/></svg>
           Enviar por WhatsApp
@@ -542,8 +586,34 @@ footer .tel{font-family:var(--display);font-weight:800;font-size:1.25rem;color:#
   var enviar = document.getElementById('enviarPedido');
   var chip = document.getElementById('pasoChip');
   var nota = document.getElementById('notaPedido');
+  var botonUbi = document.getElementById('miUbicacion');
+  var estadoUbi = document.getElementById('ubiEstado');
   var opciones = Array.prototype.slice.call(document.querySelectorAll('#opciones .opcion'));
   var elegido = '';
+  var punto = null;
+
+  // La ultima ubicacion queda guardada en el equipo: si vuelve, ya esta puesta.
+  try {
+    var guardado = JSON.parse(localStorage.getItem('24clima_ubicacion') || 'null');
+    if (guardado && guardado.lat && guardado.lng) punto = guardado;
+  } catch (e) {}
+
+  function textoUbicacion(){
+    if (!punto) return 'Si la marcás, el técnico llega directo.';
+    return 'Ubicación tomada (' + punto.lat.toFixed(5) + ', ' + punto.lng.toFixed(5) + '). Va con el pedido.';
+  }
+
+  function pintarUbicacion(){
+    if (!estadoUbi) return;
+    estadoUbi.textContent = textoUbicacion();
+    estadoUbi.removeAttribute('data-error');
+    if (botonUbi) botonUbi.setAttribute('data-listo', punto ? '1' : '0');
+  }
+
+  function enlaceMapa(){
+    if (!punto) return '';
+    return 'https://maps.google.com/?q=' + punto.lat + ',' + punto.lng;
+  }
 
   function armarEnlace(){
     var partes = ['Hola, necesito presupuesto'];
@@ -551,11 +621,15 @@ footer .tel{font-family:var(--display);font-weight:800;font-size:1.25rem;color:#
     var z = (zona.value || '').trim();
     if (z) partes.push('en ' + z);
     var texto = partes.join(' ') + '.';
+    var mapa = enlaceMapa();
+    if (mapa) texto += ' Ubicación: ' + mapa;
     enviar.href = 'https://wa.me/5493517462322?text=' + encodeURIComponent(texto);
-    chip.textContent = elegido ? 'Paso 2 de 2' : 'Paso 1 de 2';
-    nota.lastChild.nodeValue = elegido
-      ? ' Listo: el mensaje ya dice qué necesitás.'
-      : ' Sin formularios largos. Te respondemos nosotros.';
+    if (chip) chip.textContent = elegido ? 'Paso 2 de 2' : 'Paso 1 de 2';
+    if (nota) {
+      nota.lastChild.nodeValue = elegido
+        ? ' Listo: el mensaje ya dice qué necesitás.'
+        : ' Sin formularios largos. Te respondemos nosotros.';
+    }
   }
 
   opciones.forEach(function(boton){
@@ -573,6 +647,48 @@ footer .tel{font-family:var(--display);font-weight:800;font-size:1.25rem;color:#
   });
 
   if (zona) zona.addEventListener('input', armarEnlace);
+
+  if (botonUbi) {
+    botonUbi.addEventListener('click', function(){
+      if (!navigator.geolocation){
+        estadoUbi.textContent = 'Tu navegador no permite ubicarte. Escribí la dirección.';
+        estadoUbi.setAttribute('data-error', '1');
+        return;
+      }
+      estadoUbi.textContent = 'Buscando tu ubicación…';
+      navigator.geolocation.getCurrentPosition(function(posicion){
+        punto = { lat: Number(posicion.coords.latitude.toFixed(6)), lng: Number(posicion.coords.longitude.toFixed(6)) };
+        try { localStorage.setItem('24clima_ubicacion', JSON.stringify(punto)); } catch (e) {}
+        pintarUbicacion();
+        armarEnlace();
+      }, function(){
+        estadoUbi.textContent = 'No pudimos ubicarte. Escribí la dirección o barrio.';
+        estadoUbi.setAttribute('data-error', '1');
+      }, { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 });
+    });
+  }
+
+  // Al enviar, el registro de ubicación se guarda igual aunque el cliente
+  // siga por WhatsApp: el tecnico lo necesita para llegar.
+  if (enviar) {
+    enviar.addEventListener('click', function(){
+      var datos = {
+        direccion: (zona.value || '').trim(),
+        servicio: elegido,
+        lat: punto ? punto.lat : null,
+        lng: punto ? punto.lng : null,
+        origen: 'portada'
+      };
+      if (!datos.direccion && !punto) return;
+      try {
+        var cuerpo = new Blob([JSON.stringify(datos)], { type: 'application/json' });
+        if (navigator.sendBeacon) navigator.sendBeacon('/api/ubicacion', cuerpo);
+        else fetch('/api/ubicacion', { method: 'POST', body: cuerpo, headers: { 'Content-Type': 'application/json' }, keepalive: true });
+      } catch (e) {}
+    });
+  }
+
+  pintarUbicacion();
   armarEnlace();
 })();
 </script>
