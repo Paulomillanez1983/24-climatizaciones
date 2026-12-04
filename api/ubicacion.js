@@ -60,13 +60,19 @@ module.exports = async function handler(req, res) {
   const servicio = limpio(body.servicio, 60);
   const punto = coordenadas(body.lat, body.lng);
 
+  const mandaronCoords = body.lat !== undefined && body.lat !== null && body.lat !== '' || body.lng !== undefined && body.lng !== null && body.lng !== '';
+  if (mandaronCoords && !punto) {
+    sendJson(res, 400, { ok: false, error: 'La ubicación no es válida' });
+    return;
+  }
+
   if (!direccion && !punto) {
     sendJson(res, 400, { ok: false, error: "Falta la dirección o la ubicación" });
     return;
   }
 
   const registro = {
-    id: makeId(),
+    id: makeId("UBI"),
     direccion,
     servicio,
     coords: punto,
