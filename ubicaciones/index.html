@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Ubicaciones | 24 Climatizaciones</title>
+<meta name="robots" content="noindex, nofollow" />
+<link rel="icon" href="/icon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="/assets/estilo.css" />
+<style>
+body{padding-bottom:24px}
+.cabecera{padding:26px 0 10px}
+.cabecera h1{font-size:clamp(1.5rem,4.6vw,2.1rem)}
+.cabecera p{color:var(--muted);margin-top:8px}
+.lista{display:grid;gap:10px;margin-top:16px}
+.ficha{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px;box-shadow:var(--e1);display:grid;gap:6px}
+.ficha .linea{display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap}
+.ficha strong{font-family:var(--display);letter-spacing:-.02em;font-size:1rem}
+.ficha time{color:var(--muted);font-size:.8rem}
+.ficha .datos{color:var(--muted);font-size:.86rem}
+.ficha .acciones{display:flex;gap:8px;margin-top:4px;flex-wrap:wrap}
+.mini{display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:999px;border:1px solid var(--line);font-size:.82rem;font-weight:600;background:#fff}
+.mini:hover{border-color:#C6DAF3}
+.mini.borrar{color:#B42318;border-color:#F5C6C2}
+.mini.borrar:hover{background:#FEF3F2}
+.aviso{background:#fff;border:1px solid var(--line);border-left:4px solid var(--warm);border-radius:12px;padding:14px 16px;margin-top:16px;font-size:.9rem;color:var(--ink-2)}
+.vacio{color:var(--muted);padding:24px 0}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="marca" href="/"><span class="globo" aria-hidden="true">24°</span><span>24 Climatizaciones<small>Panel</small></span></a>
+    <div class="top-cta"><a class="btn btn-line btn-sm" href="/admin/">Volver al panel</a></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="cabecera">
+    <h1>Ubicaciones pedidas</h1>
+    <p>Direcciones y coordenadas que dejaron los clientes desde la portada, para que el técnico llegue sin volver a preguntar.</p>
+  </div>
+  <div id="aviso"></div>
+  <div class="lista" id="lista"></div>
+</main>
+
+<script>
+(function(){
+  var lista = document.getElementById('lista');
+  var aviso = document.getElementById('aviso');
+
+  function esc(t){
+    return String(t == null ? '' : t).replace(/[&<>"']/g, function(c){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+    });
+  }
+
+  function fecha(iso){
+    try { return new Date(iso).toLocaleString('es-AR', { day:'2-digit', month:'2-digit', hour:'2-digit', minute:'2-digit' }); }
+    catch(e){ return iso || ''; }
+  }
+
+  function pintar(items){
+    if (!items.length){
+      lista.innerHTML = '<p class="vacio">Todavía no hay ubicaciones registradas.</p>';
+      return;
+    }
+    lista.innerHTML = items.map(function(u){
+      var c = u.coords || null;
+      var mapa = c ? 'https://maps.google.com/?q=' + c.lat + ',' + c.lng : '';
+      var coords = c ? (c.lat + ', ' + c.lng) : 'sin coordenadas';
+      return '<article class="ficha" data-id="' + esc(u.id) + '">' +
+        '<div class="linea"><strong>' + esc(u.direccion || 'Sin dirección escrita') + '</strong><time>' + esc(fecha(u.creadoEn)) + '</time></div>' +
+        '<div class="datos">' + esc(u.servicio || 'servicio sin especificar') + ' · ' + esc(coords) + '</div>' +
+        '<div class="acciones">' +
+          (mapa ? '<a class="mini" href="' + mapa + '" target="_blank" rel="noopener">Abrir en Maps</a>' : '') +
+          '<button class="mini borrar" type="button" data-borrar="' + esc(u.id) + '">Borrar</button>' +
+        '</div></article>';
+    }).join('');
+  }
+
+  function cargar(){
+    fetch('/api/ubicacion?admin=1', { credentials: 'same-origin' })
+      .then(function(r){
+        if (r.status === 401){ aviso.innerHTML = '<div class="aviso">Necesitás iniciar sesión. <a href="/admin/">Entrá al panel</a> y volvé a esta página.</div>'; return null; }
+        if (!r.ok) throw new Error('error');
+        return r.json();
+      })
+      .then(function(d){ if (d) pintar(d.items || []); })
+      .catch(function(){ aviso.innerHTML = '<div class="aviso">No se pudo cargar la lista. Probá de nuevo en un momento.</div>'; });
+  }
+
+  lista.addEventListener('click', function(e){
+    var boton = e.target.closest('[data-borrar]');
+    if (!boton) return;
+    var id = boton.getAttribute('data-borrar');
+    if (!confirm('¿Borrar esta ubicación?')) return;
+    fetch('/api/ubicacion?id=' + encodeURIComponent(id), { method: 'DELETE', credentials: 'same-origin' })
+      .then(function(r){ return r.ok ? cargar() : null; })
+      .catch(function(){});
+  });
+
+  cargar();
+})();
+</script>
+</body>
+</html>

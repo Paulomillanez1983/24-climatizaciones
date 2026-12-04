@@ -45,6 +45,24 @@ module.exports = async function handler(req, res) {
     return;
   }
 
+  if (req.method === "DELETE") {
+    if (!requireAdmin(req, res)) return;
+    const id = String((req.query && req.query.id) || "").trim();
+    if (!id) {
+      sendJson(res, 400, { ok: false, error: "Falta el id" });
+      return;
+    }
+    const items = await readCollection(PATH);
+    const quedan = items.filter((x) => x.id !== id);
+    if (quedan.length === items.length) {
+      sendJson(res, 404, { ok: false, error: "No existe" });
+      return;
+    }
+    await writeCollection(PATH, quedan);
+    sendJson(res, 200, { ok: true, borrados: items.length - quedan.length });
+    return;
+  }
+
   if (req.method !== "POST") {
     sendJson(res, 405, { ok: false, error: "Método no permitido" });
     return;

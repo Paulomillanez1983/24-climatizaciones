@@ -3,7 +3,7 @@
 24 Climatizaciones ofrece instalacion, reparacion y mantenimiento de aires acondicionados, calderas, calefaccion y climatizacion residencial o comercial en Cordoba, Argentina y alrededores.
 
 Sitio oficial: https://24-climatizaciones.vercel.app/
-Solicitud de presupuesto por WhatsApp: https://24-climatizaciones.vercel.app/#smartflow
+Solicitud de presupuesto por WhatsApp: https://24-climatizaciones.vercel.app/solicitud/
 Opiniones en Google: https://g.page/r/CQbJALb3zyusEBM/review
 Instagram: https://www.instagram.com/24climatizaciones/
 Facebook: https://www.facebook.com/profile.php?id=61590720329652
@@ -21,7 +21,8 @@ Servicios principales:
 
 Zona de atencion:
 - Cordoba Capital.
-- Cordoba y alrededores, segun disponibilidad y distancia.
+- Toda la provincia de Cordoba: Villa Allende, Mendiolaza, Saldan, La Calera,
+  Unquillo, Rio Ceballos, Jesus Maria, Villa Carlos Paz y Alta Gracia.
 
 Politica operativa:
 - Presupuestos y coordinacion inicial por WhatsApp.
@@ -69,3 +70,14 @@ https://24-climatizaciones.vercel.app/tecnicos/
   lo responde, y si el cliente acepta el trabajo se deriva al tecnico de la zona
   y especialidad que corresponde.
 - El cliente no elige al tecnico.
+
+Paginas de servicio:
+- Aire acondicionado (instalacion y reparacion): https://24-climatizaciones.vercel.app/aire-acondicionado/
+  Sintomas que resuelve: tira aire pero no enfria, gotea agua, hace ruido nuevo,
+  marca error en el display, no arranca. Incluye carga de gas, plaqueta y limpieza profunda.
+- Calderas (reparacion y service): https://24-climatizaciones.vercel.app/calderas/
+  Sintomas: pierde presion seguido, agua tibia o intermitente, se apaga sola,
+  codigo de error, ruido de golpes al encender.
+- Repuestos de aire acondicionado: https://24-climatizaciones.vercel.app/repuestos/
+  Plaquetas, capacitores, motores de turbina, valvulas de cuatro vias, sensores y
+  controles. El repuesto se entrega con diagnostico previo y colocacion.
