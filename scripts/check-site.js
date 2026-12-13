@@ -181,7 +181,7 @@ const server = http.createServer((req, res) => {
 
   console.log('\n[6] Rutas servidas');
   const routes = [
-    ['/', 'Solicitar presupuesto'],
+    ['/', 'Calcular presupuesto'],
     ['/presupuesto/', 'Precio concreto y desglose'],
     ['/tecnicos/', 'Trabajos derivados'],
     ['/pedidos/', 'Pedidos y despacho'],
