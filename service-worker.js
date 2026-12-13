@@ -1,6 +1,6 @@
 // Version del cache. Subirla cuando cambie el HTML o el CSS no es opcional:
 // es lo que hace que el navegador instale este archivo de nuevo.
-const CACHE = '24-climatizaciones-v48';
+const CACHE = '24-climatizaciones-v49';
 const ASSETS = [
   './',
   './index.html',
