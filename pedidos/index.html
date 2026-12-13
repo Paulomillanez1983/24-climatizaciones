@@ -254,6 +254,16 @@
     </div>
   </div>
 
+  <div class="overlay" id="techSheet">
+    <div class="sheet" style="max-width:760px">
+      <div class="sheet-head">
+        <div><b id="techSheetTitle">Perfil del Técnico</b><small id="techSheetSub"></small></div>
+        <button class="close-x" type="button" id="techSheetClose" aria-label="Cerrar">×</button>
+      </div>
+      <div class="sheet-body full" id="techSheetBody"></div>
+    </div>
+  </div>
+
   <div class="toast" id="toast">Listo</div>
 
   <script src="/lib/pricing.js"></script>
@@ -835,28 +845,29 @@
 
         box.innerHTML = pageItems.map(function (tech) {
           var chips = (tech.specialties || []).map(function (s) { return '<span class="chip">' + esc(s) + '</span>'; }).join('');
-          return '<article class="tech-card">' +
-            '<h3>' + esc(tech.name || 'Sin nombre') + '</h3>' +
+          return '<article class="tech-card" style="cursor:pointer" data-open-tech="' + esc(tech.id) + '">' +
+            '<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px">' +
+            '<div>' +
+            '<h3 style="margin-bottom:2px">' + esc(tech.name || 'Sin nombre') + '</h3>' +
             '<div class="sub">' + esc(tech.zone || 'Sin zona') + ' · ' + esc(tech.experience || 'sin dato') + ' · ' + esc(tech.id) + '</div>' +
-            '<div class="chips">' + chips + '</div>' +
+            '</div>' +
+            '<span class="chip" style="background:#eef6ff;border-color:#c8e1ff;color:#0b4fb8;font-size:.7rem;padding:4px 8px">Ver perfil ➔</span>' +
+            '</div>' +
+            '<div class="chips" style="margin:8px 0 10px">' + chips + '</div>' +
             '<div class="kv" style="margin-bottom:12px">' +
             '<div><span class="k">WhatsApp</span><span class="v">' + esc(tech.phone || '-') + '</span></div>' +
             '<div><span class="k">Matrícula</span><span class="v">' + esc(tech.matricula || 'Sin matrícula') + '</span></div>' +
-            '<div><span class="k">Altura</span><span class="v">' + esc(tech.heightWork || 'sin dato') + '</span></div>' +
             '<div><span class="k">Movilidad</span><span class="v">' + esc(tech.mobility || 'sin dato') + '</span></div>' +
-            '<div><span class="k">Factura</span><span class="v">' + esc(tech.documents || 'sin dato') + '</span></div>' +
             '<div><span class="k">Disponible</span><span class="v">' + esc(tech.availability || 'sin dato') + '</span></div>' +
-            (tech.tools ? '<div><span class="k">Herramientas</span><span class="v">' + esc(tech.tools) + '</span></div>' : '') +
-            (tech.references ? '<div><span class="k">Referencias</span><span class="v">' + esc(tech.references) + '</span></div>' : '') +
-            (tech.notes ? '<div><span class="k">Notas</span><span class="v">' + esc(tech.notes) + '</span></div>' : '') +
             '</div>' +
-            '<div class="tech-actions">' +
+            '<div class="tech-actions" onclick="event.stopPropagation()">' +
             '<select data-tech-status="' + esc(tech.id) + '">' +
             ['nuevo', 'contactado', 'activo', 'pausado', 'rechazado'].map(function (s) {
               return '<option value="' + s + '"' + (tech.status === s ? ' selected' : '') + '>' + s + '</option>';
             }).join('') +
             '</select>' +
             '<a class="btn mini" href="' + whatsappLink(tech.phone, 'Hola ' + (tech.name || '') + ', te escribimos de 24 Climatizaciones por tu postulación como técnico.') + '" target="_blank" rel="noopener">WhatsApp</a>' +
+            '<button class="btn mini" type="button" data-tech-btn="' + esc(tech.id) + '">Ficha completa</button>' +
             '</div>' +
             '</article>';
         }).join('');
@@ -864,6 +875,13 @@
         renderPagination('#techPagination', state.techPage, totalPages, totalItems, function (p) {
           state.techPage = p;
           renderTechs();
+        });
+
+        $$('#techList [data-open-tech], #techList [data-tech-btn]').forEach(function (el) {
+          el.addEventListener('click', function () {
+            var id = el.dataset.openTech || el.dataset.techBtn;
+            openTechModal(id);
+          });
         });
 
         $$('#techList [data-tech-status]').forEach(function (select) {
@@ -885,6 +903,97 @@
           });
         });
       }
+
+      /* ---------- MODAL PERFIL DE TECNICO ---------- */
+      function openTechModal(id) {
+        var tech = state.techs.find(function (t) { return t.id === id; });
+        if (!tech) return;
+
+        $('#techSheetTitle').textContent = (tech.name || 'Técnico') + ' · ' + tech.id;
+        $('#techSheetSub').textContent = (tech.zone || 'Córdoba') + ' · ' + (tech.experience || 'Sin experiencia') + ' · Registrado: ' + fmtDate(tech.createdAt);
+
+        var chips = (tech.specialties || []).map(function (s) {
+          return '<span class="chip" style="background:#edf5ff;border-color:#c8e1ff;color:#0b4fb8;font-size:.78rem;padding:6px 12px">✓ ' + esc(s) + '</span>';
+        }).join('');
+
+        var html =
+          '<div style="display:grid;gap:18px">' +
+          '<div style="background:#f8fbff;border:1px solid var(--line);border-radius:18px;padding:18px">' +
+          '<h3 style="margin-bottom:12px;font-size:.95rem;color:#0b3f9e">Especialidades declaradas</h3>' +
+          '<div style="display:flex;gap:8px;flex-wrap:wrap">' + (chips || '<span style="color:var(--muted)">Sin especialidades</span>') + '</div>' +
+          '</div>' +
+
+          '<div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">' +
+          '<div style="background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px">' +
+          '<div style="font-size:.75rem;font-weight:900;text-transform:uppercase;color:var(--muted);margin-bottom:4px">Matrícula / Habilitación</div>' +
+          '<div style="font-size:1.05rem;font-weight:900;color:var(--ink)">' + esc(tech.matricula || 'Sin matrícula declarada') + '</div>' +
+          '</div>' +
+          '<div style="background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px">' +
+          '<div style="font-size:.75rem;font-weight:900;text-transform:uppercase;color:var(--muted);margin-bottom:4px">Movilidad</div>' +
+          '<div style="font-size:1.05rem;font-weight:900;color:var(--ink)">' + esc(tech.mobility || 'Sin dato') + '</div>' +
+          '</div>' +
+          '<div style="background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px">' +
+          '<div style="font-size:.75rem;font-weight:900;text-transform:uppercase;color:var(--muted);margin-bottom:4px">Trabajo en Altura</div>' +
+          '<div style="font-size:1.05rem;font-weight:900;color:var(--ink)">' + esc(tech.heightWork || 'Sin dato') + '</div>' +
+          '</div>' +
+          '<div style="background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px">' +
+          '<div style="font-size:.75rem;font-weight:900;text-transform:uppercase;color:var(--muted);margin-bottom:4px">Facturación</div>' +
+          '<div style="font-size:1.05rem;font-weight:900;color:var(--ink)">' + esc(tech.documents || 'Sin dato') + '</div>' +
+          '</div>' +
+          '</div>' +
+
+          (tech.tools ? '<div style="background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px"><div style="font-size:.75rem;font-weight:900;text-transform:uppercase;color:var(--muted);margin-bottom:6px">Herramientas declaradas</div><div style="font-size:.9rem;font-weight:800;color:#20395f;line-height:1.5">' + esc(tech.tools) + '</div></div>' : '') +
+          (tech.references ? '<div style="background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px"><div style="font-size:.75rem;font-weight:900;text-transform:uppercase;color:var(--muted);margin-bottom:6px">Referencias laborales</div><div style="font-size:.9rem;font-weight:800;color:#20395f;line-height:1.5">' + esc(tech.references) + '</div></div>' : '') +
+          (tech.notes ? '<div style="background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px"><div style="font-size:.75rem;font-weight:900;text-transform:uppercase;color:var(--muted);margin-bottom:6px">Notas de postulación</div><div style="font-size:.9rem;font-weight:800;color:#20395f;line-height:1.5">' + esc(tech.notes) + '</div></div>' : '') +
+
+          '<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:8px;padding-top:14px;border-top:1px solid var(--line);flex-wrap:wrap">' +
+          '<div style="display:flex;align-items:center;gap:10px">' +
+          '<span style="font-size:.82rem;font-weight:900;color:var(--muted)">Estado:</span>' +
+          '<select id="modalTechStatus" style="min-height:38px;padding:0 12px;border:1px solid var(--line);border-radius:11px;font-weight:900">' +
+          ['nuevo', 'contactado', 'activo', 'pausado', 'rechazado'].map(function (s) {
+            return '<option value="' + s + '"' + (tech.status === s ? ' selected' : '') + '>' + s.toUpperCase() + '</option>';
+          }).join('') +
+          '</select>' +
+          '</div>' +
+          '<div style="display:flex;gap:10px">' +
+          '<a class="btn primary" href="' + whatsappLink(tech.phone, 'Hola ' + (tech.name || '') + ', te escribimos de 24 Climatizaciones.') + '" target="_blank" rel="noopener">Escribir por WhatsApp</a>' +
+          '<button class="btn mini" type="button" id="closeTechModalBtn">Cerrar</button>' +
+          '</div>' +
+          '</div>' +
+          '</div>';
+
+        $('#techSheetBody').innerHTML = html;
+        $('#techSheet').classList.add('show');
+        document.body.style.overflow = 'hidden';
+
+        $('#closeTechModalBtn').addEventListener('click', closeTechModal);
+        $('#modalTechStatus').addEventListener('change', function () {
+          var val = this.value;
+          fetch('/api/technicians', {
+            method: 'PATCH',
+            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+            body: JSON.stringify({ id: tech.id, status: val })
+          })
+            .then(function (res) { return res.json(); })
+            .then(function (data) {
+              if (!data.ok) throw new Error();
+              var index = state.techs.findIndex(function (t) { return t.id === tech.id; });
+              if (index !== -1) state.techs[index] = data.technician;
+              renderTechs();
+              renderStats();
+              showToast('Estado actualizado a: ' + val);
+            })
+            .catch(function () { showToast('No se pudo actualizar'); });
+        });
+      }
+
+      function closeTechModal() {
+        $('#techSheet').classList.remove('show');
+        document.body.style.overflow = '';
+      }
+
+      $('#techSheetClose').addEventListener('click', closeTechModal);
+      $('#techSheet').addEventListener('click', function (event) { if (event.target === $('#techSheet')) closeTechModal(); });
 
       /* ---------------- precios ---------------- */
 
