@@ -122,6 +122,14 @@
     .tech-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
     .tech-actions select{min-height:36px;border:1px solid var(--line);border-radius:11px;background:#f8fbff;padding:0 10px;font-weight:850;font-size:.78rem}
 
+    /* Paginacion UI */
+    .pagination{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font-size:.82rem;font-weight:850;color:var(--muted);flex-wrap:wrap}
+    .pagination-btns{display:flex;align-items:center;gap:6px}
+    .page-btn{min-height:34px;padding:0 12px;border:1px solid var(--line);background:#fff;border-radius:10px;font-weight:900;font-size:.8rem;color:var(--ink);cursor:pointer;transition:all .15s ease}
+    .page-btn:hover:not(:disabled){border-color:var(--cold);background:#f2f8ff;color:#0b4bb8}
+    .page-btn.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+    .page-btn:disabled{opacity:.35;cursor:not-allowed}
+
     pre.config{background:#071226;color:#bfe3ff;border-radius:18px;padding:16px;overflow:auto;font-size:.76rem;line-height:1.6;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
     .toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(16px);background:#061126;color:#fff;border:1px solid rgba(255,255,255,.14);padding:12px 16px;border-radius:999px;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:.24s ease;z-index:120;font-weight:900;font-size:.85rem;max-width:90vw;text-align:center}
     .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
@@ -209,6 +217,7 @@
           </div>
           <div class="filters" id="leadFilters" style="margin-top:14px"></div>
           <div class="list" id="leadList"></div>
+          <div class="pagination" id="leadPagination"></div>
         </div>
       </section>
 
@@ -220,6 +229,7 @@
           </div>
           <p class="lead" style="margin:10px 0 14px">Los tecnicos se postulan desde la web publica. Aca se aprueban y se les asignan pedidos.</p>
           <div class="tech-grid" id="techList"></div>
+          <div class="pagination" id="techPagination"></div>
         </div>
       </section>
 
@@ -266,8 +276,18 @@
         perdido: 'No avanzó'
       };
       var FILTERS = ['todos', 'nuevo', 'presupuestado', 'enviado', 'aceptado', 'derivado', 'hecho', 'perdido'];
+      var PAGE_SIZE_LEADS = 8;
+      var PAGE_SIZE_TECHS = 6;
 
-      var state = { leads: [], techs: [], filter: 'todos', openLead: null, draft: null };
+      var state = {
+        leads: [],
+        techs: [],
+        filter: 'todos',
+        leadPage: 1,
+        techPage: 1,
+        openLead: null,
+        draft: null
+      };
 
       /* ---------------- sesion ---------------- */
 
@@ -471,10 +491,41 @@
         $$('#leadFilters .filter').forEach(function (btn) {
           btn.addEventListener('click', function () {
             state.filter = btn.dataset.filter;
+            state.leadPage = 1;
             renderLeadFilters();
             renderLeads();
           });
         });
+      }
+
+      function renderPagination(containerId, currentPage, totalPages, totalItems, onPageChange) {
+        var box = $(containerId);
+        if (!box) return;
+        if (totalPages <= 1) {
+          box.innerHTML = totalItems > 0 ? '<span>Mostrando ' + totalItems + ' resultado' + (totalItems === 1 ? '' : 's') + '</span><div></div>' : '';
+          return;
+        }
+
+        var start = ((currentPage - 1) * (containerId === '#leadPagination' ? PAGE_SIZE_LEADS : PAGE_SIZE_TECHS)) + 1;
+        var end = Math.min(start + (containerId === '#leadPagination' ? PAGE_SIZE_LEADS : PAGE_SIZE_TECHS) - 1, totalItems);
+
+        var btns = '';
+        btns += '<button class="page-btn" type="button" data-act="prev"' + (currentPage === 1 ? ' disabled' : '') + '>Anterior</button>';
+        for (var p = 1; p <= totalPages; p++) {
+          btns += '<button class="page-btn' + (p === currentPage ? ' active' : '') + '" type="button" data-page="' + p + '">' + p + '</button>';
+        }
+        btns += '<button class="page-btn" type="button" data-act="next"' + (currentPage === totalPages ? ' disabled' : '') + '>Siguiente</button>';
+
+        box.innerHTML = '<span>Mostrando ' + start + '–' + end + ' de ' + totalItems + '</span>' +
+          '<div class="pagination-btns">' + btns + '</div>';
+
+        $$((containerId) + ' [data-page]').forEach(function (btn) {
+          btn.addEventListener('click', function () { onPageChange(parseInt(btn.dataset.page, 10)); });
+        });
+        var prevBtn = $(containerId + ' [data-act="prev"]');
+        if (prevBtn) prevBtn.addEventListener('click', function () { if (currentPage > 1) onPageChange(currentPage - 1); });
+        var nextBtn = $(containerId + ' [data-act="next"]');
+        if (nextBtn) nextBtn.addEventListener('click', function () { if (currentPage < totalPages) onPageChange(currentPage + 1); });
       }
 
       function renderLeads() {
@@ -485,10 +536,19 @@
 
         if (!list.length) {
           box.innerHTML = '<div class="empty">No hay pedidos en este filtro. Los pedidos entran desde la calculadora publica y desde el flujo de la web.</div>';
+          renderPagination('#leadPagination', 1, 0, 0, function () {});
           return;
         }
 
-        box.innerHTML = list.map(function (lead) {
+        var totalItems = list.length;
+        var totalPages = Math.ceil(totalItems / PAGE_SIZE_LEADS);
+        if (state.leadPage > totalPages) state.leadPage = totalPages;
+        if (state.leadPage < 1) state.leadPage = 1;
+
+        var offset = (state.leadPage - 1) * PAGE_SIZE_LEADS;
+        var pageItems = list.slice(offset, offset + PAGE_SIZE_LEADS);
+
+        box.innerHTML = pageItems.map(function (lead) {
           var quoteLabel = lead.quote ? lead.quote.label : 'Sin calcular';
           var address = lead.address ? lead.address.slice(0, 70) : 'Sin domicilio';
           return '<div class="lead-row" data-lead="' + esc(lead.id) + '" role="button" tabindex="0">' +
@@ -502,6 +562,11 @@
             '<div class="lead-price"><b>' + esc(quoteLabel) + '</b><small>' + (lead.finalPrice ? 'Cerrado: ' + esc(money(lead.finalPrice)) : 'Estimado') + '</small></div>' +
             '</div>';
         }).join('');
+
+        renderPagination('#leadPagination', state.leadPage, totalPages, totalItems, function (p) {
+          state.leadPage = p;
+          renderLeads();
+        });
 
         $$('#leadList .lead-row').forEach(function (row) {
           var open = function () { openLead(row.dataset.lead); };
@@ -755,9 +820,20 @@
         var box = $('#techList');
         if (!state.techs.length) {
           box.innerHTML = '<div class="empty">Todavia no hay postulaciones. La pagina publica es <b>/tecnicos/</b>.</div>';
+          renderPagination('#techPagination', 1, 0, 0, function () {});
           return;
         }
-        box.innerHTML = state.techs.slice().reverse().map(function (tech) {
+
+        var totalItems = state.techs.length;
+        var totalPages = Math.ceil(totalItems / PAGE_SIZE_TECHS);
+        if (state.techPage > totalPages) state.techPage = totalPages;
+        if (state.techPage < 1) state.techPage = 1;
+
+        var offset = (state.techPage - 1) * PAGE_SIZE_TECHS;
+        var list = state.techs.slice().reverse();
+        var pageItems = list.slice(offset, offset + PAGE_SIZE_TECHS);
+
+        box.innerHTML = pageItems.map(function (tech) {
           var chips = (tech.specialties || []).map(function (s) { return '<span class="chip">' + esc(s) + '</span>'; }).join('');
           return '<article class="tech-card">' +
             '<h3>' + esc(tech.name || 'Sin nombre') + '</h3>' +
@@ -784,6 +860,11 @@
             '</div>' +
             '</article>';
         }).join('');
+
+        renderPagination('#techPagination', state.techPage, totalPages, totalItems, function (p) {
+          state.techPage = p;
+          renderTechs();
+        });
 
         $$('#techList [data-tech-status]').forEach(function (select) {
           select.addEventListener('change', function () {
