@@ -132,9 +132,11 @@ module.exports = async function technicians(request, response) {
         : items.concat(technician);
       await writeCollection(PATH, next);
 
-      // Disparar aviso instantáneo por Telegram / WhatsApp si es nueva postulación
-      if (!existing) {
-        notifyTechnician(technician).catch(() => {});
+      // Disparar aviso instantáneo por Telegram / WhatsApp esperando que complete antes de responder (Vercel serverless freeze)
+      try {
+        await notifyTechnician(technician);
+      } catch (err) {
+        console.error('Error enviando notificacion de tecnico:', err);
       }
 
       sendJson(response, existing ? 200 : 201, {
