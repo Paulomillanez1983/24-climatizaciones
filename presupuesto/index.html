@@ -181,10 +181,18 @@
     .price-margin{position:relative;z-index:1;color:#b6c8ec;font-size:.84rem;font-weight:700}
     .price-margin b{color:#fff}
 
-    /* Marketing & Urgencia Badges */
-    .urgency-badge{display:flex;align-items:center;gap:7px;background:rgba(255,122,26,.15);border:1px solid rgba(255,122,26,.35);color:#ff9e52;padding:6px 11px;border-radius:10px;font-size:.74rem;font-weight:800;margin-top:12px;position:relative;z-index:2}
-    .urgency-badge i{width:7px;height:7px;border-radius:50%;background:#ff7a1a;box-shadow:0 0 0 4px rgba(255,122,26,.25);flex:none;animation:pulseDot 1.4s infinite}
-    @keyframes pulseDot{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(.8)}}
+    /* Grafico e Indicador de Alta Demanda (UXR / Urgencia Social) */
+    .demand-box{background:rgba(255,122,26,.12);border:1px solid rgba(255,122,26,.3);border-radius:12px;padding:12px 14px;margin-top:14px;position:relative;z-index:2}
+    .demand-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+    .demand-title{display:flex;align-items:center;gap:7px;font-size:.78rem;font-weight:900;color:#ff8d3b;letter-spacing:.02em}
+    .demand-title i{width:8px;height:8px;border-radius:50%;background:#ff7a1a;box-shadow:0 0 0 4px rgba(255,122,26,.3);flex:none;animation:pulseDot 1.4s infinite}
+    @keyframes pulseDot{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.75)}}
+    .demand-badge{font-size:.68rem;font-weight:900;background:#ff7a1a;color:#071226;padding:2px 8px;border-radius:6px;text-transform:uppercase}
+    .demand-track{height:6px;background:rgba(255,255,255,.15);border-radius:999px;overflow:hidden;margin-bottom:6px}
+    .demand-fill{height:100%;background:linear-gradient(90deg,#ffbd59,#ff7a1a);border-radius:999px;width:88%;animation:demandFill 1.2s cubic-bezier(.22,1,.36,1)}
+    @keyframes demandFill{from{width:0%}to{width:88%}}
+    .demand-foot{display:flex;align-items:center;justify-content:space-between;font-size:.72rem;color:#c0d5f8;font-weight:600}
+    .demand-foot b{color:#fff;font-weight:800}
 
     .price-locked-mask{text-align:center;padding:32px 18px;background:linear-gradient(180deg,#f8fbff,#edf5ff);border-radius:var(--r-sm);border:1px dashed #c0d9fc;margin:10px 0}
     .price-locked-icon{width:46px;height:46px;border-radius:14px;background:#fff;border:1px solid #d0e4ff;display:grid;place-items:center;margin:0 auto 12px;color:var(--cold);box-shadow:var(--shadow-soft)}
@@ -468,9 +476,16 @@
           <span class="price-label" id="priceLabel">Presupuesto en cálculo</span>
           <div class="price-value pending" id="priceValue">Completá los pasos</div>
           <div class="price-margin" id="priceMargin">Respondé las preguntas y la IA calculará el precio final.</div>
-          <div class="urgency-badge" id="urgencyBadge" hidden>
-            <i></i>
-            <span>Cupos con descuento por visita disponibles hoy en Córdoba</span>
+          <div class="demand-box" id="urgencyBadge" hidden>
+            <div class="demand-top">
+              <span class="demand-title"><i></i> Alta demanda de turnos</span>
+              <span class="demand-badge">88% Ocupado</span>
+            </div>
+            <div class="demand-track"><div class="demand-fill"></div></div>
+            <div class="demand-foot">
+              <span>Agenda de técnicos en Córdoba:</span>
+              <b>Pocos turnos para esta semana</b>
+            </div>
           </div>
           <div class="prec" id="precBox" hidden>
             <div class="prec-top">
