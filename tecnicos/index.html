@@ -202,72 +202,95 @@
           <div id="formStep">
             <div class="wizard-stepper-wrap">
               <div class="wizard-steps-header">
-                <span id="stepCounter">Paso 1 de 3</span>
-                <b id="stepTitle">Datos de contacto</b>
+                <span id="stepCounter">Paso 1 de 12</span>
+                <b id="stepTitle">Nombre y apellido</b>
               </div>
               <div class="wizard-progress-track">
-                <div class="wizard-progress-fill" id="progressFill" style="width:33.33%"></div>
+                <div class="wizard-progress-fill" id="progressFill" style="width:8.33%"></div>
               </div>
             </div>
 
             <div class="error-msg" id="errorBox" role="alert"></div>
 
             <form id="techForm" novalidate>
-              <!-- PASO 1: DATOS PERSONALES Y ZONA -->
+              <!-- PASO 1: NOMBRE -->
               <div class="wizard-step active" data-step="1">
-                <span class="wizard-step-badge">Paso 1 · Contacto y Zona</span>
-                <div class="grid2">
-                  <div class="field">
-                    <label for="name">Nombre y apellido <em>*</em></label>
-                    <input id="name" name="name" type="text" maxlength="80" required placeholder="Cómo te llamás" autocomplete="name" />
-                  </div>
-                  <div class="field">
-                    <label for="phone">WhatsApp <em>*</em></label>
-                    <input id="phone" name="phone" type="tel" maxlength="24" required placeholder="351 000 0000" autocomplete="tel" />
-                  </div>
-                  <div class="field">
-                    <label for="zone">Zona donde trabajás <em>*</em></label>
-                    <select id="zone" name="zone" required>
-                      <option value="">Elegí una zona…</option>
-                      <option>Córdoba Capital — Centro / Nueva Córdoba</option>
-                      <option>Córdoba Capital — Norte / Cerro de las Rosas / Villa Belgrano</option>
-                      <option>Córdoba Capital — Sur / Alta Córdoba / Alberdi</option>
-                      <option>Córdoba Capital — Oeste / Argüello / Villa Allende</option>
-                      <option>Córdoba Capital — Este / General Paz / Jardín</option>
-                      <option>Gran Córdoba / alrededores hasta 30 km</option>
-                      <option>Más de 30 km desde Córdoba Capital</option>
-                      <option>Toda la provincia</option>
-                    </select>
-                  </div>
-                  <div class="field">
-                    <label for="experience">Años de experiencia <em>*</em></label>
-                    <select id="experience" name="experience" required>
-                      <option value="">Elegí…</option>
-                      <option>Menos de 1 año</option>
-                      <option>1 a 3 años</option>
-                      <option>4 a 8 años</option>
-                      <option>Más de 8 años</option>
-                      <option>Más de 15 años</option>
-                    </select>
-                  </div>
+                <span class="wizard-step-badge">Paso 1 · Identificación</span>
+                <div class="field full">
+                  <label for="name" style="font-size:1.15rem;margin-bottom:6px">¿Cómo es tu nombre completo? <em>*</em></label>
+                  <input id="name" name="name" type="text" maxlength="80" required placeholder="Nombre y Apellido" autocomplete="name" style="font-size:1.05rem;padding:14px" />
+                  <small>Carga tus datos: toma 2 minutos.</small>
                 </div>
-
                 <div class="wizard-actions">
                   <div></div>
-                  <button class="btn btn-primary" type="button" id="btnNext1">
-                    Siguiente paso
-                    <svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-                  </button>
+                  <button class="btn btn-primary" type="button" data-next="1">Siguiente <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
                 </div>
               </div>
 
-              <!-- PASO 2: ESPECIALIDADES Y ALTURA -->
+              <!-- PASO 2: WHATSAPP -->
               <div class="wizard-step" data-step="2">
-                <span class="wizard-step-badge">Paso 2 · Oficio y Rubro</span>
+                <span class="wizard-step-badge">Paso 2 · Contacto</span>
                 <div class="field full">
-                  <label>Especialidades <em>*</em></label>
-                  <small>Marcá todo lo que hacés de verdad. No hace falta saber todo.</small>
-                  <div class="checks" id="specialties" style="margin-top:9px">
+                  <label for="phone" style="font-size:1.15rem;margin-bottom:6px">¿Cuál es tu número de WhatsApp? <em>*</em></label>
+                  <input id="phone" name="phone" type="tel" maxlength="24" required placeholder="351 000 0000" autocomplete="tel" style="font-size:1.05rem;padding:14px" />
+                  <small>Para enviarte las órdenes de trabajo directas.</small>
+                </div>
+                <div class="wizard-actions">
+                  <button class="btn btn-secondary" type="button" data-prev="2"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg> Atrás</button>
+                  <button class="btn btn-primary" type="button" data-next="2">Siguiente <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+                </div>
+              </div>
+
+              <!-- PASO 3: DÓNDE TRABAJAS -->
+              <div class="wizard-step" data-step="3">
+                <span class="wizard-step-badge">Paso 3 · Zona de cobertura</span>
+                <div class="field full">
+                  <label for="zone" style="font-size:1.15rem;margin-bottom:6px">¿En qué zona de Córdoba trabajás? <em>*</em></label>
+                  <select id="zone" name="zone" required style="font-size:1.02rem;padding:14px">
+                    <option value="">Elegí tu zona principal…</option>
+                    <option>Córdoba Capital — Centro / Nueva Córdoba</option>
+                    <option>Córdoba Capital — Norte / Cerro de las Rosas / Villa Belgrano</option>
+                    <option>Córdoba Capital — Sur / Alta Córdoba / Alberdi</option>
+                    <option>Córdoba Capital — Oeste / Argüello / Villa Allende</option>
+                    <option>Córdoba Capital — Este / General Paz / Jardín</option>
+                    <option>Gran Córdoba / alrededores hasta 30 km</option>
+                    <option>Más de 30 km desde Córdoba Capital</option>
+                    <option>Toda la provincia</option>
+                  </select>
+                </div>
+                <div class="wizard-actions">
+                  <button class="btn btn-secondary" type="button" data-prev="3"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg> Atrás</button>
+                  <button class="btn btn-primary" type="button" data-next="3">Siguiente <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+                </div>
+              </div>
+
+              <!-- PASO 4: AÑOS DE EXPERIENCIA -->
+              <div class="wizard-step" data-step="4">
+                <span class="wizard-step-badge">Paso 4 · Trayectoria</span>
+                <div class="field full">
+                  <label for="experience" style="font-size:1.15rem;margin-bottom:6px">¿Cuántos años de experiencia tenés en el rubro? <em>*</em></label>
+                  <select id="experience" name="experience" required style="font-size:1.02rem;padding:14px">
+                    <option value="">Elegí tu experiencia…</option>
+                    <option>Menos de 1 año</option>
+                    <option>1 a 3 años</option>
+                    <option>4 a 8 años</option>
+                    <option>Más de 8 años</option>
+                    <option>Más de 15 años</option>
+                  </select>
+                </div>
+                <div class="wizard-actions">
+                  <button class="btn btn-secondary" type="button" data-prev="4"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg> Atrás</button>
+                  <button class="btn btn-primary" type="button" data-next="4">Siguiente <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+                </div>
+              </div>
+
+              <!-- PASO 5: ESPECIALIDADES -->
+              <div class="wizard-step" data-step="5">
+                <span class="wizard-step-badge">Paso 5 · Especialidades</span>
+                <div class="field full">
+                  <label style="font-size:1.15rem;margin-bottom:6px">¿Qué especialidades realizás? <em>*</em></label>
+                  <small>Marcá todo lo que hacés de verdad. Podés seleccionar varias.</small>
+                  <div class="checks" id="specialties" style="margin-top:12px">
                     <label class="check"><input type="checkbox" value="Instalación de split" /> Instalación de split</label>
                     <label class="check"><input type="checkbox" value="Reparación de aire" /> Reparación de aire</label>
                     <label class="check"><input type="checkbox" value="Mantenimiento y limpieza" /> Mantenimiento y limpieza</label>
@@ -278,90 +301,138 @@
                     <label class="check"><input type="checkbox" value="Electricidad del equipo" /> Electricidad del equipo</label>
                   </div>
                 </div>
+                <div class="wizard-actions">
+                  <button class="btn btn-secondary" type="button" data-prev="5"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg> Atrás</button>
+                  <button class="btn btn-primary" type="button" data-next="5">Siguiente <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+                </div>
+              </div>
 
-                <div class="field full" style="margin-top:10px">
-                  <label>Trabajo en altura</label>
-                  <small>Define qué trabajos te podemos derivar.</small>
-                  <div class="checks" id="height2" style="margin-top:9px">
+              <!-- PASO 6: TRABAJO EN ALTURA -->
+              <div class="wizard-step" data-step="6">
+                <span class="wizard-step-badge">Paso 6 · Trabajo en altura</span>
+                <div class="field full">
+                  <label style="font-size:1.15rem;margin-bottom:6px">¿Hasta qué altura trabajás?</label>
+                  <small>Define qué tipo de servicios te podemos derivar.</small>
+                  <div class="checks" id="height2" style="margin-top:12px">
                     <label class="check"><input type="radio" name="heightWork" value="Solo planta baja" /> Solo planta baja</label>
                     <label class="check"><input type="radio" name="heightWork" value="Hasta 3er piso" /> Hasta 3er piso</label>
                     <label class="check"><input type="radio" name="heightWork" value="Más de 3er piso con arnés" /> Más de 3er piso con arnés</label>
                     <label class="check"><input type="radio" name="heightWork" value="Rappel / fachada" /> Rappel / fachada</label>
                   </div>
                 </div>
-
                 <div class="wizard-actions">
-                  <button class="btn btn-secondary" type="button" id="btnPrev2">
-                    <svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
-                    Atrás
-                  </button>
-                  <button class="btn btn-primary" type="button" id="btnNext2">
-                    Siguiente paso
-                    <svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-                  </button>
+                  <button class="btn btn-secondary" type="button" data-prev="6"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg> Atrás</button>
+                  <button class="btn btn-primary" type="button" data-next="6">Siguiente <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
                 </div>
               </div>
 
-              <!-- PASO 3: MATRÍCULA, DISPONIBILIDAD Y EQUIPAMIENTO -->
-              <div class="wizard-step" data-step="3">
-                <span class="wizard-step-badge">Paso 3 · Habilitación y Herramientas</span>
-                <div class="grid2">
-                  <div class="field">
-                    <label for="matricula">Matrícula o habilitación</label>
-                    <input id="matricula" name="matricula" type="text" maxlength="80" placeholder="EPEC / ERSeP / CACAAV / ninguna" />
-                  </div>
-                  <div class="field">
-                    <label for="mobility">Movilidad propia</label>
-                    <select id="mobility" name="mobility">
-                      <option value="">Elegí…</option>
-                      <option>Sí, vehículo propio con herramientas</option>
-                      <option>Sí, moto</option>
-                      <option>No, me muevo en transporte</option>
-                    </select>
-                  </div>
-                  <div class="field">
-                    <label for="documents">Facturación</label>
-                    <select id="documents" name="documents">
-                      <option value="">Elegí…</option>
-                      <option>Monotributo al día</option>
-                      <option>Monotributo en trámite</option>
-                      <option>Facturo a través de un tercero</option>
-                      <option>Sin facturación</option>
-                    </select>
-                  </div>
-                  <div class="field">
-                    <label for="availability">Disponibilidad</label>
-                    <select id="availability" name="availability">
-                      <option value="">Elegí…</option>
-                      <option>Full time</option>
-                      <option>Medio tiempo</option>
-                      <option>Solo fines de semana</option>
-                      <option>Solo urgencias</option>
-                      <option>A convenir</option>
-                    </select>
-                  </div>
-                </div>
-
+              <!-- PASO 7: MATRÍCULA O HABILITACIÓN -->
+              <div class="wizard-step" data-step="7">
+                <span class="wizard-step-badge">Paso 7 · Matrícula / Registro</span>
                 <div class="field full">
-                  <label for="tools">Herramientas y equipos</label>
-                  <textarea id="tools" name="tools" maxlength="400" placeholder="Manifold, bomba de vacío, balanza, detector de fugas, pinza amperométrica, mechas, etc."></textarea>
+                  <label for="matricula" style="font-size:1.15rem;margin-bottom:6px">¿Tenés matrícula o habilitación técnica?</label>
+                  <input id="matricula" name="matricula" type="text" maxlength="80" placeholder="Ej: CACAAV / ERSeP / CAR / Ninguna / Idóneo" style="font-size:1.02rem;padding:14px" />
+                  <small>Si no tenés matrícula podés indicar 'Idóneo con experiencia'.</small>
                 </div>
-
-                <div class="field full">
-                  <label for="references">Referencias o experiencia</label>
-                  <textarea id="references" name="references" maxlength="400" placeholder="Empresas donde trabajaste, trabajos que hacés seguido, alguien que pueda dar referencia."></textarea>
-                </div>
-
-                <div class="field full">
-                  <label for="notes">Algo más que quieras contarnos</label>
-                  <textarea id="notes" name="notes" maxlength="400" placeholder="Opcional."></textarea>
-                </div>
-
                 <div class="wizard-actions">
-                  <button class="btn btn-secondary" type="button" id="btnPrev3">
-                    <svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
-                    Atrás
-                  </button>
+                  <button class="btn btn-secondary" type="button" data-prev="7"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg> Atrás</button>
+                  <button class="btn btn-primary" type="button" data-next="7">Siguiente <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+                </div>
+              </div>
+
+              <!-- PASO 8: MOVILIDAD PROPIA -->
+              <div class="wizard-step" data-step="8">
+                <span class="wizard-step-badge">Paso 8 · Movilidad</span>
+                <div class="field full">
+                  <label for="mobility" style="font-size:1.15rem;margin-bottom:6px">¿Disponés de movilidad propia?</label>
+                  <select id="mobility" name="mobility" style="font-size:1.02rem;padding:14px">
+                    <option value="">Elegí tu medio de transporte…</option>
+                    <option>Sí, vehículo propio con herramientas</option>
+                    <option>Sí, moto con herramientas básicas</option>
+                    <option>No, me muevo en transporte público</option>
+                  </select>
+                </div>
+                <div class="wizard-actions">
+                  <button class="btn btn-secondary" type="button" data-prev="8"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg> Atrás</button>
+                  <button class="btn btn-primary" type="button" data-next="8">Siguiente <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+                </div>
+              </div>
+
+              <!-- PASO 9: FACTURACIÓN -->
+              <div class="wizard-step" data-step="9">
+                <span class="wizard-step-badge">Paso 9 · Facturación</span>
+                <div class="field full">
+                  <label for="documents" style="font-size:1.15rem;margin-bottom:6px">¿Cuál es tu condición de facturación?</label>
+                  <select id="documents" name="documents" style="font-size:1.02rem;padding:14px">
+                    <option value="">Elegí tu condición…</option>
+                    <option>Monotributo al día</option>
+                    <option>Monotributo en trámite</option>
+                    <option>Facturo a través de un tercero</option>
+                    <option>Sin facturación</option>
+                  </select>
+                </div>
+                <div class="wizard-actions">
+                  <button class="btn btn-secondary" type="button" data-prev="9"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg> Atrás</button>
+                  <button class="btn btn-primary" type="button" data-next="9">Siguiente <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+                </div>
+              </div>
+
+              <!-- PASO 10: DISPONIBILIDAD -->
+              <div class="wizard-step" data-step="10">
+                <span class="wizard-step-badge">Paso 10 · Disponibilidad horaria</span>
+                <div class="field full">
+                  <label for="availability" style="font-size:1.15rem;margin-bottom:6px">¿Qué disponibilidad horaria tenés?</label>
+                  <select id="availability" name="availability" style="font-size:1.02rem;padding:14px">
+                    <option value="">Elegí tu disponibilidad…</option>
+                    <option>Full time</option>
+                    <option>Medio tiempo / Mañanas</option>
+                    <option>Medio tiempo / Tardes</option>
+                    <option>Solo fines de semana</option>
+                    <option>Solo urgencias</option>
+                    <option>A convenir</option>
+                  </select>
+                </div>
+                <div class="wizard-actions">
+                  <button class="btn btn-secondary" type="button" data-prev="10"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg> Atrás</button>
+                  <button class="btn btn-primary" type="button" data-next="10">Siguiente <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+                </div>
+              </div>
+
+              <!-- PASO 11: FOTOS DE TRABAJOS Y HERRAMIENTAS -->
+              <div class="wizard-step" data-step="11">
+                <span class="wizard-step-badge">Paso 11 · Herramientas y Fotos</span>
+                <div class="field full">
+                  <label for="tools" style="font-size:1.15rem;margin-bottom:6px">Herramientas principales</label>
+                  <textarea id="tools" name="tools" maxlength="400" placeholder="Ej: Manifold, bomba de vacío, balanza digital, detector de fugas, etc."></textarea>
+                </div>
+                <div class="field full">
+                  <label style="font-size:1.05rem;margin-bottom:4px">Fotos de tus trabajos (Opcional)</label>
+                  <small>Podés adjuntar fotos de tus instalaciones o enviarlas luego por WhatsApp.</small>
+                  <input type="file" id="workPhotos" accept="image/*" multiple style="margin-top:6px;background:#fff" />
+                </div>
+                <div class="wizard-actions">
+                  <button class="btn btn-secondary" type="button" data-prev="11"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg> Atrás</button>
+                  <button class="btn btn-primary" type="button" data-next="11">Siguiente <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+                </div>
+              </div>
+
+              <!-- PASO 12: DOCUMENTACIÓN Y ENVÍO FINAL -->
+              <div class="wizard-step" data-step="12">
+                <span class="wizard-step-badge">Paso 12 · Referencias y Envío</span>
+                <div class="field full">
+                  <label for="references" style="font-size:1.15rem;margin-bottom:6px">Referencias o empresas anteriores</label>
+                  <textarea id="references" name="references" maxlength="400" placeholder="Lugares donde trabajaste o clientes de referencia (opcional)."></textarea>
+                </div>
+                <div class="field full">
+                  <label style="font-size:1.05rem;margin-bottom:4px">Carnet de matrícula / Documentación (Opcional)</label>
+                  <input type="file" id="matriculaDoc" accept="image/*,.pdf" style="margin-top:6px;background:#fff" />
+                </div>
+                <div class="field full">
+                  <label for="notes" style="font-size:1.05rem;margin-bottom:4px">Comentarios adicionales</label>
+                  <textarea id="notes" name="notes" maxlength="400" placeholder="Algo más que quieras contarnos (opcional)."></textarea>
+                </div>
+                <div class="wizard-actions">
+                  <button class="btn btn-secondary" type="button" data-prev="12"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg> Atrás</button>
                   <button class="btn btn-primary" type="submit" id="submitBtn">
                     <svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6 9 17l-5-5"/></svg>
                     Enviar postulación
@@ -502,10 +573,20 @@
       }
 
       var STEP_TITLES = {
-        1: 'Datos de contacto',
-        2: 'Oficio y especialidades',
-        3: 'Habilitación y herramientas'
+        1: 'Nombre y apellido',
+        2: 'Número de WhatsApp',
+        3: 'Zona de trabajo',
+        4: 'Años de experiencia',
+        5: 'Especialidades del oficio',
+        6: 'Trabajo en altura',
+        7: 'Matrícula o registro',
+        8: 'Movilidad propia',
+        9: 'Condición de facturación',
+        10: 'Disponibilidad horaria',
+        11: 'Herramientas y fotos de trabajos',
+        12: 'Documentación y referencias'
       };
+      var TOTAL_STEPS = 12;
       var currentStep = 1;
 
       function goToStep(step) {
@@ -514,45 +595,48 @@
         $$('.wizard-step').forEach(function (el) {
           el.classList.toggle('active', parseInt(el.getAttribute('data-step'), 10) === step);
         });
-        $('#stepCounter').textContent = 'Paso ' + step + ' de 3';
+        $('#stepCounter').textContent = 'Paso ' + step + ' de ' + TOTAL_STEPS;
         $('#stepTitle').textContent = STEP_TITLES[step] || '';
-        $('#progressFill').style.width = ((step / 3) * 100) + '%';
+        $('#progressFill').style.width = ((step / TOTAL_STEPS) * 100) + '%';
         window.scrollTo({ top: $('#formCard').offsetTop - 80, behavior: 'smooth' });
       }
 
-      function validateStep1() {
-        var name = $('#name').value.trim();
-        var phone = $('#phone').value.trim();
-        var zone = $('#zone').value;
-        var exp = $('#experience').value;
-        if (name.length < 3) return 'Escribí tu nombre completo.';
-        var digits = phone.replace(/\D/g, '');
-        if (digits.length < 8) return 'Revisá el número de WhatsApp: parece incompleto.';
-        if (!zone) return 'Elegí la zona donde trabajás.';
-        if (!exp) return 'Elegí tus años de experiencia.';
+      function validateCurrentStep(step) {
+        if (step === 1) {
+          var name = $('#name').value.trim();
+          if (name.length < 3) return 'Escribí tu nombre y apellido completo.';
+        } else if (step === 2) {
+          var phone = $('#phone').value.trim();
+          var digits = phone.replace(/\D/g, '');
+          if (digits.length < 8) return 'Revisá el número de WhatsApp: parece incompleto.';
+        } else if (step === 3) {
+          var zone = $('#zone').value;
+          if (!zone) return 'Elegí la zona de Córdoba donde trabajás.';
+        } else if (step === 4) {
+          var exp = $('#experience').value;
+          if (!exp) return 'Elegí tus años de experiencia.';
+        } else if (step === 5) {
+          var specs = $$('#specialties input:checked');
+          if (!specs.length) return 'Marcá al menos una especialidad.';
+        }
         return '';
       }
 
-      function validateStep2() {
-        var specs = $$('#specialties input:checked');
-        if (!specs.length) return 'Marcá al menos una especialidad.';
-        return '';
-      }
-
-      $('#btnNext1').addEventListener('click', function () {
-        var err = validateStep1();
-        if (err) { showError(err); return; }
-        goToStep(2);
+      $$('button[data-next]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var step = parseInt(btn.getAttribute('data-next'), 10);
+          var err = validateCurrentStep(step);
+          if (err) { showError(err); return; }
+          goToStep(step + 1);
+        });
       });
 
-      $('#btnNext2').addEventListener('click', function () {
-        var err = validateStep2();
-        if (err) { showError(err); return; }
-        goToStep(3);
+      $$('button[data-prev]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var step = parseInt(btn.getAttribute('data-prev'), 10);
+          goToStep(step - 1);
+        });
       });
-
-      $('#btnPrev2').addEventListener('click', function () { goToStep(1); });
-      $('#btnPrev3').addEventListener('click', function () { goToStep(2); });
 
       $('#techForm').addEventListener('submit', function (event) {
         event.preventDefault();
