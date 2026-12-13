@@ -21,16 +21,19 @@
 .crumbs a{color:var(--muted)}
 .crumbs a:hover{color:var(--blue)}
 .crumbs span{margin:0 6px}
-.pagina-hero{padding:22px 0 8px}
-.pagina-hero h1{font-size:clamp(1.9rem,6.2vw,3rem);max-width:20ch}
-.pagina-hero .entrada{margin-top:14px;font-size:1.02rem;color:var(--ink-2);max-width:60ch;line-height:1.65}
+.pagina-hero{display:grid;gap:24px;align-items:center;padding:22px 0 16px}
+@media(min-width:768px){.pagina-hero{grid-template-columns:minmax(0,1.2fr) minmax(280px,.8fr)}}
+.pagina-hero h1{font-size:clamp(1.75rem,5.2vw,2.8rem);max-width:22ch;line-height:1.12}
+.pagina-hero .entrada{margin-top:12px;font-size:1rem;color:var(--ink-2);line-height:1.6}
 .bloques{display:grid;gap:22px;padding:26px 0 6px}
 @media(min-width:900px){.bloques{grid-template-columns:1.05fr .95fr;gap:34px}}
 .bloque h2{font-size:1.28rem;margin-bottom:10px}
 .bloque ul{display:grid;gap:9px}
 .bloque li{position:relative;padding-left:26px;color:var(--muted);font-size:.96rem;line-height:1.55}
 .bloque li::before{content:"";position:absolute;left:0;top:.55em;width:9px;height:9px;border-radius:3px;background:linear-gradient(160deg,var(--blue),#16A34A)}
-.respuesta{background:#fff;border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:14px;padding:16px 18px;margin-top:16px;font-size:.98rem;color:var(--ink-2)}
+.respuesta{background:#fff;border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:14px;padding:16px 18px;margin-top:16px;font-size:.95rem;color:var(--ink-2);line-height:1.55}
+.hero-img-box{text-align:center}
+.hero-img-box img{width:100%;max-width:340px;border-radius:20px;box-shadow:0 16px 36px -12px rgba(255,122,26,.35);border:1px solid rgba(255,122,26,.2);height:auto;aspect-ratio:1/1;object-fit:cover}
 </style>
 
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "Reparación y service de calderas", "serviceType": "Reparación y service de calderas", "url": "https://24-climatizaciones.vercel.app/calderas/", "provider": {"@type": "HVACBusiness", "name": "24 Climatizaciones", "telephone": "+5493517462322", "url": "https://24-climatizaciones.vercel.app/"}, "areaServed": {"@type": "AdministrativeArea", "name": "Provincia de Córdoba, Argentina"}}</script>
@@ -57,7 +60,7 @@
     <nav class="crumbs" aria-label="Ruta">
       <a href="/">Inicio</a><span aria-hidden="true">/</span>Calderas
     </nav>
-    <section class="pagina-hero" style="display:grid;grid-template-columns:minmax(0,1.2fr) minmax(280px,.8fr);gap:24px;align-items:center;padding:24px 0 16px;">
+    <section class="pagina-hero">
       <div>
         <h1>Reparación e instalación de calderas en Córdoba</h1>
         <p class="entrada">Calderas murales, de agua caliente y calefacción por radiadores o losa radiante: instalación, pérdida de presión, fallas de encendido y service de temporada en Córdoba Capital y Gran Córdoba.</p>
@@ -71,8 +74,8 @@
           </a>
         </div>
       </div>
-      <div style="text-align:center;">
-        <img src="/assets/hub/calderas.png" alt="Reparación e instalación de calderas" style="width:100%;max-width:380px;border-radius:20px;box-shadow:0 16px 36px -12px rgba(255,122,26,.35);border:1px solid rgba(255,122,26,.2);" width="380" height="380" loading="eager" />
+      <div class="hero-img-box">
+        <img src="/assets/hub/calderas.png" alt="Reparación e instalación de calderas" width="380" height="380" loading="eager" />
       </div>
     </section>
   </div>
@@ -158,7 +161,7 @@
 
 <div class="barra">
   <a class="btn btn-wa" href="https://wa.me/5493517462322?text=Hola%2C%20necesito%20un%20presupuesto" target="_blank" rel="noopener">WhatsApp</a>
-  <a class="btn btn-line" href="tel:+5493517462322">Llamar</a>
+  <a class="btn btn-line" href="/pedidos/">Seguir mi turno</a>
 </div>
 
 </body>
