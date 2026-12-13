@@ -26,6 +26,8 @@ const {
   normalize
 } = require('../lib/store');
 
+const { notifyTechnician } = require('../lib/notify');
+
 const PATH = 'admin/technicians.json';
 
 const STATUSES = ['nuevo', 'contactado', 'activo', 'pausado', 'rechazado'];
@@ -129,6 +131,11 @@ module.exports = async function technicians(request, response) {
         ? items.map((item) => (item.id === existing.id ? technician : item))
         : items.concat(technician);
       await writeCollection(PATH, next);
+
+      // Disparar aviso instantáneo por Telegram / WhatsApp si es nueva postulación
+      if (!existing) {
+        notifyTechnician(technician).catch(() => {});
+      }
 
       sendJson(response, existing ? 200 : 201, {
         ok: true,

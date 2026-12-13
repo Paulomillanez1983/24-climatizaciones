@@ -101,8 +101,21 @@
     .btn-block{width:100%}
     .btn:disabled{opacity:.55;cursor:not-allowed;transform:none}
 
-    .side{display:grid;gap:14px}
-    .side-card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:18px;box-shadow:var(--shadow-soft)}
+    .wizard-stepper-wrap{margin-bottom:20px}
+    .wizard-steps-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;font-size:.82rem;font-weight:900;color:var(--muted)}
+    .wizard-steps-header b{color:var(--ink);font-size:.9rem}
+    .wizard-progress-track{height:6px;background:var(--line);border-radius:999px;overflow:hidden}
+    .wizard-progress-fill{height:100%;background:linear-gradient(90deg,var(--cold),var(--cold-2));border-radius:999px;transition:width .3s cubic-bezier(.32,.72,0,1)}
+    
+    .wizard-step{display:none;animation:fadeInStep .22s cubic-bezier(.22,1,.36,1)}
+    .wizard-step.active{display:block}
+    @keyframes fadeInStep{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+    .wizard-step-badge{display:inline-flex;align-items:center;gap:6px;background:#eef6ff;border:1px solid #cbe2ff;color:#0b56cc;font-weight:900;font-size:.75rem;padding:4px 10px;border-radius:8px;margin-bottom:12px}
+
+    .wizard-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+    .btn-secondary{background:#fff;border:1px solid var(--line);color:var(--ink);box-shadow:var(--shadow-soft)}
+    .btn-secondary:hover{background:#f8fbff;border-color:rgba(22,119,255,.3)}
     .side-card h3{letter-spacing:-.04em;font-size:1.03rem;margin-bottom:12px}
     .steps{display:grid;gap:11px}
     .step{display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:start}
@@ -187,130 +200,174 @@
       <section class="card" id="formCard" aria-label="Postulacion de tecnicos">
         <div class="card-body">
           <div id="formStep">
-            <h2 class="display">Cargá tus datos</h2>
-            <p class="card-help">Toma 2 minutos. Te contactamos solo si hay trabajos en tu zona.</p>
+            <div class="wizard-stepper-wrap">
+              <div class="wizard-steps-header">
+                <span id="stepCounter">Paso 1 de 3</span>
+                <b id="stepTitle">Datos de contacto</b>
+              </div>
+              <div class="wizard-progress-track">
+                <div class="wizard-progress-fill" id="progressFill" style="width:33.33%"></div>
+              </div>
+            </div>
 
             <div class="error-msg" id="errorBox" role="alert"></div>
 
             <form id="techForm" novalidate>
-              <div class="grid2">
-                <div class="field">
-                  <label for="name">Nombre y apellido <em>*</em></label>
-                  <input id="name" name="name" type="text" maxlength="80" required placeholder="Como te llamas" autocomplete="name" />
+              <!-- PASO 1: DATOS PERSONALES Y ZONA -->
+              <div class="wizard-step active" data-step="1">
+                <span class="wizard-step-badge">Paso 1 · Contacto y Zona</span>
+                <div class="grid2">
+                  <div class="field">
+                    <label for="name">Nombre y apellido <em>*</em></label>
+                    <input id="name" name="name" type="text" maxlength="80" required placeholder="Cómo te llamás" autocomplete="name" />
+                  </div>
+                  <div class="field">
+                    <label for="phone">WhatsApp <em>*</em></label>
+                    <input id="phone" name="phone" type="tel" maxlength="24" required placeholder="351 000 0000" autocomplete="tel" />
+                  </div>
+                  <div class="field">
+                    <label for="zone">Zona donde trabajás <em>*</em></label>
+                    <select id="zone" name="zone" required>
+                      <option value="">Elegí una zona…</option>
+                      <option>Córdoba Capital — Centro / Nueva Córdoba</option>
+                      <option>Córdoba Capital — Norte / Cerro de las Rosas / Villa Belgrano</option>
+                      <option>Córdoba Capital — Sur / Alta Córdoba / Alberdi</option>
+                      <option>Córdoba Capital — Oeste / Argüello / Villa Allende</option>
+                      <option>Córdoba Capital — Este / General Paz / Jardín</option>
+                      <option>Gran Córdoba / alrededores hasta 30 km</option>
+                      <option>Más de 30 km desde Córdoba Capital</option>
+                      <option>Toda la provincia</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="experience">Años de experiencia <em>*</em></label>
+                    <select id="experience" name="experience" required>
+                      <option value="">Elegí…</option>
+                      <option>Menos de 1 año</option>
+                      <option>1 a 3 años</option>
+                      <option>4 a 8 años</option>
+                      <option>Más de 8 años</option>
+                      <option>Más de 15 años</option>
+                    </select>
+                  </div>
                 </div>
-                <div class="field">
-                  <label for="phone">WhatsApp <em>*</em></label>
-                  <input id="phone" name="phone" type="tel" maxlength="24" required placeholder="351 000 0000" autocomplete="tel" />
-                </div>
-                <div class="field">
-                  <label for="zone">Zona donde trabajas <em>*</em></label>
-                  <select id="zone" name="zone" required>
-                    <option value="">Elegí una zona…</option>
-                    <option>Córdoba Capital — Centro / Nueva Córdoba</option>
-                    <option>Córdoba Capital — Norte / Cerro de las Rosas / Villa Belgrano</option>
-                    <option>Córdoba Capital — Sur / Alta Córdoba / Alberdi</option>
-                    <option>Córdoba Capital — Oeste / Argüello / Villa Allende</option>
-                    <option>Córdoba Capital — Este / General Paz / Jardín</option>
-                    <option>Gran Córdoba / alrededores hasta 30 km</option>
-                    <option>Más de 30 km desde Córdoba Capital</option>
-                    <option>Toda la provincia</option>
-                  </select>
-                </div>
-                <div class="field">
-                  <label for="experience">Años de experiencia <em>*</em></label>
-                  <select id="experience" name="experience" required>
-                    <option value="">Elegí…</option>
-                    <option>Menos de 1 año</option>
-                    <option>1 a 3 años</option>
-                    <option>4 a 8 años</option>
-                    <option>Más de 8 años</option>
-                    <option>Más de 15 años</option>
-                  </select>
+
+                <div class="wizard-actions">
+                  <div></div>
+                  <button class="btn btn-primary" type="button" id="btnNext1">
+                    Siguiente paso
+                    <svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                  </button>
                 </div>
               </div>
 
-              <div class="field full">
-                <label>Especialidades <em>*</em></label>
-                <small>Marcá todo lo que hacés de verdad. No hace falta saber todo.</small>
-                <div class="checks" id="specialties" style="margin-top:9px">
-                  <label class="check"><input type="checkbox" value="Instalación de split" /> Instalación de split</label>
-                  <label class="check"><input type="checkbox" value="Reparación de aire" /> Reparación de aire</label>
-                  <label class="check"><input type="checkbox" value="Mantenimiento y limpieza" /> Mantenimiento y limpieza</label>
-                  <label class="check"><input type="checkbox" value="Calderas y calefacción" /> Calderas y calefacción</label>
-                  <label class="check"><input type="checkbox" value="Radiadores y losa radiante" /> Radiadores y losa radiante</label>
-                  <label class="check"><input type="checkbox" value="Refrigeración comercial" /> Refrigeración comercial</label>
-                  <label class="check"><input type="checkbox" value="VRF / VRV" /> VRF / VRV</label>
-                  <label class="check"><input type="checkbox" value="Electricidad del equipo" /> Electricidad del equipo</label>
+              <!-- PASO 2: ESPECIALIDADES Y ALTURA -->
+              <div class="wizard-step" data-step="2">
+                <span class="wizard-step-badge">Paso 2 · Oficio y Rubro</span>
+                <div class="field full">
+                  <label>Especialidades <em>*</em></label>
+                  <small>Marcá todo lo que hacés de verdad. No hace falta saber todo.</small>
+                  <div class="checks" id="specialties" style="margin-top:9px">
+                    <label class="check"><input type="checkbox" value="Instalación de split" /> Instalación de split</label>
+                    <label class="check"><input type="checkbox" value="Reparación de aire" /> Reparación de aire</label>
+                    <label class="check"><input type="checkbox" value="Mantenimiento y limpieza" /> Mantenimiento y limpieza</label>
+                    <label class="check"><input type="checkbox" value="Calderas y calefacción" /> Calderas y calefacción</label>
+                    <label class="check"><input type="checkbox" value="Radiadores y losa radiante" /> Radiadores y losa radiante</label>
+                    <label class="check"><input type="checkbox" value="Refrigeración comercial" /> Refrigeración comercial</label>
+                    <label class="check"><input type="checkbox" value="VRF / VRV" /> VRF / VRV</label>
+                    <label class="check"><input type="checkbox" value="Electricidad del equipo" /> Electricidad del equipo</label>
+                  </div>
+                </div>
+
+                <div class="field full" style="margin-top:10px">
+                  <label>Trabajo en altura</label>
+                  <small>Define qué trabajos te podemos derivar.</small>
+                  <div class="checks" id="height2" style="margin-top:9px">
+                    <label class="check"><input type="radio" name="heightWork" value="Solo planta baja" /> Solo planta baja</label>
+                    <label class="check"><input type="radio" name="heightWork" value="Hasta 3er piso" /> Hasta 3er piso</label>
+                    <label class="check"><input type="radio" name="heightWork" value="Más de 3er piso con arnés" /> Más de 3er piso con arnés</label>
+                    <label class="check"><input type="radio" name="heightWork" value="Rappel / fachada" /> Rappel / fachada</label>
+                  </div>
+                </div>
+
+                <div class="wizard-actions">
+                  <button class="btn btn-secondary" type="button" id="btnPrev2">
+                    <svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+                    Atrás
+                  </button>
+                  <button class="btn btn-primary" type="button" id="btnNext2">
+                    Siguiente paso
+                    <svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                  </button>
                 </div>
               </div>
 
-              <div class="field full">
-                <label>Trabajo en altura</label>
-                <small>Define que trabajos te podemos derivar.</small>
-                <div class="checks" id="height2" style="margin-top:9px">
-                  <label class="check"><input type="radio" name="heightWork" value="Solo planta baja" /> Solo planta baja</label>
-                  <label class="check"><input type="radio" name="heightWork" value="Hasta 3er piso" /> Hasta 3er piso</label>
-                  <label class="check"><input type="radio" name="heightWork" value="Más de 3er piso con arnés" /> Más de 3er piso con arnés</label>
-                  <label class="check"><input type="radio" name="heightWork" value="Rappel / fachada" /> Rappel / fachada</label>
+              <!-- PASO 3: MATRÍCULA, DISPONIBILIDAD Y EQUIPAMIENTO -->
+              <div class="wizard-step" data-step="3">
+                <span class="wizard-step-badge">Paso 3 · Habilitación y Herramientas</span>
+                <div class="grid2">
+                  <div class="field">
+                    <label for="matricula">Matrícula o habilitación</label>
+                    <input id="matricula" name="matricula" type="text" maxlength="80" placeholder="EPEC / ERSeP / CACAAV / ninguna" />
+                  </div>
+                  <div class="field">
+                    <label for="mobility">Movilidad propia</label>
+                    <select id="mobility" name="mobility">
+                      <option value="">Elegí…</option>
+                      <option>Sí, vehículo propio con herramientas</option>
+                      <option>Sí, moto</option>
+                      <option>No, me muevo en transporte</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="documents">Facturación</label>
+                    <select id="documents" name="documents">
+                      <option value="">Elegí…</option>
+                      <option>Monotributo al día</option>
+                      <option>Monotributo en trámite</option>
+                      <option>Facturo a través de un tercero</option>
+                      <option>Sin facturación</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="availability">Disponibilidad</label>
+                    <select id="availability" name="availability">
+                      <option value="">Elegí…</option>
+                      <option>Full time</option>
+                      <option>Medio tiempo</option>
+                      <option>Solo fines de semana</option>
+                      <option>Solo urgencias</option>
+                      <option>A convenir</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="field full">
+                  <label for="tools">Herramientas y equipos</label>
+                  <textarea id="tools" name="tools" maxlength="400" placeholder="Manifold, bomba de vacío, balanza, detector de fugas, pinza amperométrica, mechas, etc."></textarea>
+                </div>
+
+                <div class="field full">
+                  <label for="references">Referencias o experiencia</label>
+                  <textarea id="references" name="references" maxlength="400" placeholder="Empresas donde trabajaste, trabajos que hacés seguido, alguien que pueda dar referencia."></textarea>
+                </div>
+
+                <div class="field full">
+                  <label for="notes">Algo más que quieras contarnos</label>
+                  <textarea id="notes" name="notes" maxlength="400" placeholder="Opcional."></textarea>
+                </div>
+
+                <div class="wizard-actions">
+                  <button class="btn btn-secondary" type="button" id="btnPrev3">
+                    <svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+                    Atrás
+                  </button>
+                  <button class="btn btn-primary" type="submit" id="submitBtn">
+                    <svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6 9 17l-5-5"/></svg>
+                    Enviar postulación
+                  </button>
                 </div>
               </div>
-
-              <div class="grid2">
-                <div class="field">
-                  <label for="matricula">Matrícula o habilitación</label>
-                  <input id="matricula" name="matricula" type="text" maxlength="80" placeholder="EPEC / ERSeP / ninguna" />
-                </div>
-                <div class="field">
-                  <label for="mobility">Movilidad propia</label>
-                  <select id="mobility" name="mobility">
-                    <option value="">Elegí…</option>
-                    <option>Sí, vehículo propio con herramientas</option>
-                    <option>Sí, moto</option>
-                    <option>No, me muevo en transporte</option>
-                  </select>
-                </div>
-                <div class="field">
-                  <label for="documents">Facturación</label>
-                  <select id="documents" name="documents">
-                    <option value="">Elegí…</option>
-                    <option>Monotributo al día</option>
-                    <option>Monotributo en trámite</option>
-                    <option>Facturo a través de un tercero</option>
-                    <option>Sin facturación</option>
-                  </select>
-                </div>
-                <div class="field">
-                  <label for="availability">Disponibilidad</label>
-                  <select id="availability" name="availability">
-                    <option value="">Elegí…</option>
-                    <option>Full time</option>
-                    <option>Medio tiempo</option>
-                    <option>Solo fines de semana</option>
-                    <option>Solo urgencias</option>
-                    <option>A convenir</option>
-                  </select>
-                </div>
-              </div>
-
-              <div class="field full">
-                <label for="tools">Herramientas y equipos</label>
-                <textarea id="tools" name="tools" maxlength="400" placeholder="Manifold, bomba de vacío, balanza, detector de fugas, pinza amperométrica, mechas, etc."></textarea>
-              </div>
-
-              <div class="field full">
-                <label for="references">Referencias o experiencia</label>
-                <textarea id="references" name="references" maxlength="400" placeholder="Empresas donde trabajaste, trabajos que hacés seguido, alguien que pueda dar referencia."></textarea>
-              </div>
-
-              <div class="field full">
-                <label for="notes">Algo más que quieras contarnos</label>
-                <textarea id="notes" name="notes" maxlength="400" placeholder="Opcional."></textarea>
-              </div>
-
-              <button class="btn btn-primary btn-block" type="submit" id="submitBtn">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
-                Enviar postulación
-              </button>
             </form>
           </div>
 
@@ -443,6 +500,59 @@
         if (!data.specialties.length) return 'Marcá al menos una especialidad.';
         return '';
       }
+
+      var STEP_TITLES = {
+        1: 'Datos de contacto',
+        2: 'Oficio y especialidades',
+        3: 'Habilitación y herramientas'
+      };
+      var currentStep = 1;
+
+      function goToStep(step) {
+        clearError();
+        currentStep = step;
+        $$('.wizard-step').forEach(function (el) {
+          el.classList.toggle('active', parseInt(el.getAttribute('data-step'), 10) === step);
+        });
+        $('#stepCounter').textContent = 'Paso ' + step + ' de 3';
+        $('#stepTitle').textContent = STEP_TITLES[step] || '';
+        $('#progressFill').style.width = ((step / 3) * 100) + '%';
+        window.scrollTo({ top: $('#formCard').offsetTop - 80, behavior: 'smooth' });
+      }
+
+      function validateStep1() {
+        var name = $('#name').value.trim();
+        var phone = $('#phone').value.trim();
+        var zone = $('#zone').value;
+        var exp = $('#experience').value;
+        if (name.length < 3) return 'Escribí tu nombre completo.';
+        var digits = phone.replace(/\D/g, '');
+        if (digits.length < 8) return 'Revisá el número de WhatsApp: parece incompleto.';
+        if (!zone) return 'Elegí la zona donde trabajás.';
+        if (!exp) return 'Elegí tus años de experiencia.';
+        return '';
+      }
+
+      function validateStep2() {
+        var specs = $$('#specialties input:checked');
+        if (!specs.length) return 'Marcá al menos una especialidad.';
+        return '';
+      }
+
+      $('#btnNext1').addEventListener('click', function () {
+        var err = validateStep1();
+        if (err) { showError(err); return; }
+        goToStep(2);
+      });
+
+      $('#btnNext2').addEventListener('click', function () {
+        var err = validateStep2();
+        if (err) { showError(err); return; }
+        goToStep(3);
+      });
+
+      $('#btnPrev2').addEventListener('click', function () { goToStep(1); });
+      $('#btnPrev3').addEventListener('click', function () { goToStep(2); });
 
       $('#techForm').addEventListener('submit', function (event) {
         event.preventDefault();
