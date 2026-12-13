@@ -313,6 +313,7 @@
     @media(max-width:940px){
       .board{grid-template-columns:1fr}
       .price-card{position:relative;top:auto}
+      .price-card.step-mode{display:none}
       .grid3{grid-template-columns:1fr}
     }
     @media(max-width:620px){
@@ -899,8 +900,10 @@
       function recalc() {
         var ready = hasEnough();
         var isLocked = !state.isCompleted;
+        var priceCard = $('.price-card');
 
         if (!ready || isLocked) {
+          if (priceCard) priceCard.classList.add('step-mode');
           $('#priceLabel').textContent = state.mod ? 'Calculando cotización...' : 'Presupuesto en cálculo';
           $('#priceValue').textContent = state.mod ? 'Respondiendo preguntas...' : 'Completá los pasos';
           $('#priceValue').classList.add('pending');
@@ -917,6 +920,7 @@
         }
 
         // Si ya completó todos los pasos del wizard
+        if (priceCard) priceCard.classList.remove('step-mode');
         $('#priceLockedMask').hidden = true;
         var result = P.quote(currentInput());
         var isRepair = !!result.repairEstimate;
