@@ -765,10 +765,14 @@
             '<div class="chips">' + chips + '</div>' +
             '<div class="kv" style="margin-bottom:12px">' +
             '<div><span class="k">WhatsApp</span><span class="v">' + esc(tech.phone || '-') + '</span></div>' +
+            '<div><span class="k">Matrícula</span><span class="v">' + esc(tech.matricula || 'Sin matrícula') + '</span></div>' +
             '<div><span class="k">Altura</span><span class="v">' + esc(tech.heightWork || 'sin dato') + '</span></div>' +
             '<div><span class="k">Movilidad</span><span class="v">' + esc(tech.mobility || 'sin dato') + '</span></div>' +
             '<div><span class="k">Factura</span><span class="v">' + esc(tech.documents || 'sin dato') + '</span></div>' +
             '<div><span class="k">Disponible</span><span class="v">' + esc(tech.availability || 'sin dato') + '</span></div>' +
+            (tech.tools ? '<div><span class="k">Herramientas</span><span class="v">' + esc(tech.tools) + '</span></div>' : '') +
+            (tech.references ? '<div><span class="k">Referencias</span><span class="v">' + esc(tech.references) + '</span></div>' : '') +
+            (tech.notes ? '<div><span class="k">Notas</span><span class="v">' + esc(tech.notes) + '</span></div>' : '') +
             '</div>' +
             '<div class="tech-actions">' +
             '<select data-tech-status="' + esc(tech.id) + '">' +
