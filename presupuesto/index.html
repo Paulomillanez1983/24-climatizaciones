@@ -177,9 +177,20 @@
     .price-head::after{content:"";position:absolute;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,rgba(28,200,255,.26),transparent 70%);right:-110px;top:-120px}
     .price-label{position:relative;z-index:1;display:block;color:#93a8d0;font-weight:800;font-size:.75rem;text-transform:uppercase;letter-spacing:.07em}
     .price-value{position:relative;z-index:1;font-size:clamp(2.1rem,6.4vw,3rem);letter-spacing:-.06em;line-height:1;margin:8px 0 4px;font-weight:800;font-variant-numeric:tabular-nums}
-    .price-value.pending{font-size:1.3rem;color:#93a8d0;font-weight:700;letter-spacing:-.03em}
+    .price-value.pending{font-size:1.15rem;color:#93a8d0;font-weight:700;letter-spacing:-.02em;line-height:1.35}
     .price-margin{position:relative;z-index:1;color:#b6c8ec;font-size:.84rem;font-weight:700}
     .price-margin b{color:#fff}
+
+    /* Marketing & Urgencia Badges */
+    .urgency-badge{display:flex;align-items:center;gap:7px;background:rgba(255,122,26,.15);border:1px solid rgba(255,122,26,.35);color:#ff9e52;padding:6px 11px;border-radius:10px;font-size:.74rem;font-weight:800;margin-top:12px;position:relative;z-index:2}
+    .urgency-badge i{width:7px;height:7px;border-radius:50%;background:#ff7a1a;box-shadow:0 0 0 4px rgba(255,122,26,.25);flex:none;animation:pulseDot 1.4s infinite}
+    @keyframes pulseDot{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(.8)}}
+
+    .price-locked-mask{text-align:center;padding:32px 18px;background:linear-gradient(180deg,#f8fbff,#edf5ff);border-radius:var(--r-sm);border:1px dashed #c0d9fc;margin:10px 0}
+    .price-locked-icon{width:46px;height:46px;border-radius:14px;background:#fff;border:1px solid #d0e4ff;display:grid;place-items:center;margin:0 auto 12px;color:var(--cold);box-shadow:var(--shadow-soft)}
+    .price-locked-icon svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2}
+    .price-locked-title{font-size:.95rem;font-weight:800;color:var(--ink);margin-bottom:4px}
+    .price-locked-sub{font-size:.78rem;color:var(--muted);font-weight:600;line-height:1.35}
 
     .prec{position:relative;z-index:1;margin-top:15px}
     .prec-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
@@ -453,9 +464,13 @@
 
       <aside class="price-card card" aria-label="Precio estimado" aria-live="polite">
         <div class="price-head">
-          <span class="price-label" id="priceLabel">Precio estimado</span>
-          <div class="price-value pending" id="priceValue">Elegí un servicio</div>
-          <div class="price-margin" id="priceMargin">El precio aparece en cuanto elijas.</div>
+          <span class="price-label" id="priceLabel">Presupuesto en cálculo</span>
+          <div class="price-value pending" id="priceValue">Completá los pasos</div>
+          <div class="price-margin" id="priceMargin">Respondé las preguntas y la IA calculará el precio final.</div>
+          <div class="urgency-badge" id="urgencyBadge" hidden>
+            <i></i>
+            <span>Cupos con descuento por visita disponibles hoy en Córdoba</span>
+          </div>
           <div class="prec" id="precBox" hidden>
             <div class="prec-top">
               <span class="prec-label">Precisión del cálculo</span>
@@ -466,6 +481,13 @@
           </div>
         </div>
         <div class="price-body">
+          <div id="priceLockedMask" class="price-locked-mask">
+            <div class="price-locked-icon">
+              <svg viewBox="0 0 24 24"><path d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+            </div>
+            <div class="price-locked-title">Precio protegido y reservado</div>
+            <div class="price-locked-sub">El desglose y la cotización final se liberan al completar las opciones.</div>
+          </div>
           <div id="repairBox"></div>
           <div id="missingBox"></div>
           <div class="comp" id="compBox" hidden>
@@ -876,11 +898,15 @@
       /* ---------- PRECIO Y DESGLOSE ---------- */
       function recalc() {
         var ready = hasEnough();
-        if (!ready) {
-          $('#priceLabel').textContent = 'Precio estimado';
-          $('#priceValue').textContent = 'Elegí un servicio';
+        var isLocked = !state.isCompleted;
+
+        if (!ready || isLocked) {
+          $('#priceLabel').textContent = state.mod ? 'Calculando cotización...' : 'Presupuesto en cálculo';
+          $('#priceValue').textContent = state.mod ? 'Respondiendo preguntas...' : 'Completá los pasos';
           $('#priceValue').classList.add('pending');
-          $('#priceMargin').textContent = 'El precio aparece en cuanto elijas.';
+          $('#priceMargin').textContent = state.mod ? 'La cotización final con descuento se desbloquea al terminar.' : 'Respondé las preguntas y la IA calculará el precio final.';
+          $('#urgencyBadge').hidden = true;
+          $('#priceLockedMask').hidden = false;
           $('#precBox').hidden = true;
           $('#compBox').hidden = true;
           $('#totalRow').hidden = true;
@@ -890,13 +916,16 @@
           return;
         }
 
+        // Si ya completó todos los pasos del wizard
+        $('#priceLockedMask').hidden = true;
         var result = P.quote(currentInput());
         var isRepair = !!result.repairEstimate;
 
-        $('#priceLabel').textContent = isRepair ? 'Visita de diagnóstico' : (result.qty > 1 ? 'Precio estimado para ' + result.qty + ' equipos' : 'Precio estimado');
+        $('#priceLabel').textContent = isRepair ? 'Visita de diagnóstico oficial' : (result.qty > 1 ? 'Presupuesto final para ' + result.qty + ' equipos' : 'Presupuesto final listo');
         $('#priceValue').textContent = result.estimateLabel;
         $('#priceValue').classList.remove('pending');
         $('#priceMargin').innerHTML = 'Margen de <b>' + result.margin.shortLabel + '</b> (' + result.precision.percent + '%) · entre ' + result.margin.label;
+        $('#urgencyBadge').hidden = false;
 
         // Medidor de precision
         $('#precBox').hidden = false;
@@ -908,13 +937,13 @@
         fill.style.width = score + '%';
         $('#precNote').textContent = result.precision.missing.length
           ? 'Falta responder: ' + result.precision.missing.join(', ') + '.'
-          : 'Con todos los datos, el margen es el más chico posible.';
+          : 'Cálculo calibrado con los datos de tu vivienda.';
 
         // Reparacion: el trabajo se cierra en el diagnostico
         $('#repairBox').innerHTML = isRepair
           ? '<div class="repair"><b>Trabajo probable: ' + result.repairEstimate.label + '</b>' +
             '<span>' + P.formatMoney(result.repairEstimate.low) + ' a ' + P.formatMoney(result.repairEstimate.high) + '</span>' +
-            '<small>El precio exacto del trabajo se cierra en el diagnóstico. Se te pasa antes de tocar el equipo.</small></div>'
+            '<small>El valor de la visita se <b>descuenta 100%</b> si aceptás la reparación del equipo.</small></div>'
           : '';
 
         // Datos que faltan

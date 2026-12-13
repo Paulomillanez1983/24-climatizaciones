@@ -96,11 +96,13 @@
         <h1>Tu aire, tu caldera y tu calefacción <em>funcionando hoy</em>.</h1>
         <p class="sub">Instalación, reparación y mantenimiento con técnicos propios. Contanos qué pasa y coordinamos la visita por WhatsApp.</p>
         <div class="hero-acciones">
-          <a class="btn btn-wa" href="https://wa.me/5493517462322?text=Hola%2C%20necesito%20un%20presupuesto" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2Zm5.6 14.2c-.2.6-1.3 1.2-1.8 1.2-.5 0-1 .2-3.4-.8-2.9-1.3-4.7-4.2-4.8-4.4-.2-.3-1.2-1.6-1.2-3s.7-2.1 1-2.4c.2-.3.5-.4.7-.4h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .5l-.4.5-.3.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 2 1.1.9 1.9 1.2 2.2 1.3.2.1.4.1.6-.1l.8-1c.2-.2.3-.2.6-.1l1.8.9c.3.1.5.2.5.3.1.1.1.6-.1 1.2Z"/></svg>
-            Solicitar presupuesto
+          <a class="btn btn-wa" href="/presupuesto/">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" width="20" height="20" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="16" y1="14" x2="16" y2="18"/><path d="M16 10h.01M12 10h.01M8 10h.01M12 14h.01M8 14h.01M12 18h.01M8 18h.01"/></svg>
+            Calcular presupuesto online
           </a>
-          <a class="btn btn-line" href="/presupuesto/">Ver cuánto sale</a>
+          <a class="btn btn-line" href="https://wa.me/5493517462322?text=Hola%2C%20necesito%20un%20presupuesto" target="_blank" rel="noopener">
+            WhatsApp directo
+          </a>
         </div>
         <div class="datos" aria-label="Datos del servicio">
           <div><b>18+ años</b><small>de experiencia</small></div>
@@ -112,11 +114,11 @@
 
       <div class="pedido" id="pedido">
         <div class="pedido-top">
-          <strong>Pedí en 20 segundos</strong>
+          <strong>Cotizá antes de pedir</strong>
           <span class="paso-chip" id="pasoChip">Paso 1 de 2</span>
         </div>
-        <h2>¿Qué necesitás resolver?</h2>
-        <p class="pista">Elegí el servicio y te llevamos al WhatsApp con el mensaje listo.</p>
+        <h2>¿Cuánto te saldría el trabajo?</h2>
+        <p class="pista">Elegí el servicio para calcular tu presupuesto con desglose transparente y solicitar el técnico.</p>
         <div class="opciones" id="opciones" role="group" aria-label="Tipo de servicio">
           <button class="opcion" type="button" data-servicio="instalación de aire" aria-pressed="false">Instalar aire</button>
           <button class="opcion" type="button" data-servicio="reparación de aire" aria-pressed="false">Reparar aire</button>
@@ -125,21 +127,16 @@
           <button class="opcion" type="button" data-servicio="mantenimiento" aria-pressed="false">Mantenimiento</button>
         </div>
         <div class="campo">
-          <label for="zona">Dirección, barrio o zona</label>
-          <input id="zona" name="zona" type="text" autocomplete="street-address" placeholder="Ej.: Av. Colón 1200, Nueva Córdoba" />
+          <label for="zona">Tu barrio o localidad en Córdoba</label>
+          <input id="zona" name="zona" type="text" autocomplete="street-address" placeholder="Ej.: Nueva Córdoba, Villa Allende, Alta Gracia..." />
         </div>
-        <button class="ubi-boton" id="miUbicacion" type="button">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="17" height="17" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>
-          Usar mi ubicación
-        </button>
-        <p class="ubi-estado" id="ubiEstado" role="status" aria-live="polite">Si la marcás, el técnico llega directo.</p>
-        <a class="btn btn-wa btn-block" id="enviarPedido" href="https://wa.me/5493517462322?text=Hola%2C%20necesito%20un%20presupuesto" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2Zm5.6 14.2c-.2.6-1.3 1.2-1.8 1.2-.5 0-1 .2-3.4-.8-2.9-1.3-4.7-4.2-4.8-4.4-.2-.3-1.2-1.6-1.2-3s.7-2.1 1-2.4c.2-.3.5-.4.7-.4h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .5l-.4.5-.3.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 2 1.1.9 1.9 1.2 2.2 1.3.2.1.4.1.6-.1l.8-1c.2-.2.3-.2.6-.1l1.8.9c.3.1.5.2.5.3.1.1.1.6-.1 1.2Z"/></svg>
-          Enviar por WhatsApp
+        <a class="btn btn-wa btn-block" id="enviarPedido" href="/presupuesto/">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" width="18" height="18" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="16" y1="14" x2="16" y2="18"/><path d="M16 10h.01M12 10h.01M8 10h.01M12 14h.01M8 14h.01M12 18h.01M8 18h.01"/></svg>
+          Calcular mi presupuesto ahora
         </a>
         <span class="nota" aria-live="polite" id="notaPedido">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
-          Sin formularios largos. Te respondemos nosotros.
+          Cálculo paramétrico en 30s con descuento por visita técnica.
         </span>
       </div>
     </div>
